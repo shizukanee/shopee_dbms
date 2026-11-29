@@ -22,9 +22,10 @@
         <nav class="nav">
           <% nav.forEach((item) => { %>
             <% const here = currentPath.replace(/\/$/, '');
-               const active = here === item.href || here.startsWith(item.href + '/products'); %>
+               const active = here === item.href || (item.also || []).some((p) => here.startsWith(p));
+               const badge = item.badge ? Number(locals[item.badge] || 0) : 0; %>
             <a href="<%= item.href %>" class="<%= active ? 'active' : '' %>">
-              <%= item.label %>
+              <%= item.label %><% if (badge) { %> <span class="nav-badge"><%= badge %></span><% } %>
             </a>
           <% }) %>
         </nav>

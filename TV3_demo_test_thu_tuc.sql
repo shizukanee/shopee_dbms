@@ -1,3 +1,4 @@
+-- Active: 1795604678545@@127.0.0.1@3306@shopee_db
 -- Demo câu 2.1: thủ tục PRODUCT
 -- Chạy: mysql ... --force < TV3_demo_test_thu_tuc.sql
 SET NAMES utf8mb4;

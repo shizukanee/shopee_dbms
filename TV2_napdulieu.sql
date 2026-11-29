@@ -1,3 +1,4 @@
+-- Active: 1795604678545@@127.0.0.1@3306@shopee_db
 -- =====================================================================
 -- BTL2 HỆ CSDL - CÂU 1.2: DỮ LIỆU MẪU (MySQL 8, CSDL shopee_db)
 -- Chạy SAU script 1.1 của TV1 (TV1_1.1_create_tables_triggers.sql).

@@ -1,3 +1,4 @@
+-- Active: 1795604678545@@127.0.0.1@3306@shopee_db
 -- Câu 2.1: thủ tục thêm/sửa/xóa bảng PRODUCT
 USE shopee_db;
 

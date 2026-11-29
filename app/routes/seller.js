@@ -1,4 +1,7 @@
 import { Router } from 'express';
+import pool from '../db.js';
+import { createTv5Repository } from '../tv5Repository.js';
+import { createTv5Handler } from './tv5.js';
 import {
   listLeafCategories,
   listProducts,
@@ -18,6 +21,16 @@ import {
   withMessage
 } from '../helpers.js';
 import { renderSearch, renderStats } from './reports.js';
+import { SORT_OPTIONS, readSort, sortProducts } from '../sorting.js';
+import {
+  listOrders,
+  countOrdersByStatus,
+  confirmOrder,
+  shipOrder,
+  deliverOrder,
+  cancelOrder,
+  ORDER_STATUSES
+} from '../orderRepository.js';
 
 /**
  * KÊNH NGƯỜI BÁN
@@ -86,10 +99,12 @@ function emptyForm() {
 
 async function renderManage(req, res, options) {
   const shop = res.locals.shop;
-  const [categories, products] = await Promise.all([
+  const sort = readSort('seller', req.query.sort);
+  const [categories, allProducts] = await Promise.all([
     listLeafCategories(),
     listProducts({ shopId: shop.ShopID })
   ]);
+  const products = sortProducts(allProducts, sort);
   const stats = {
     total: products.length,
     active: products.filter((p) => p.ProductStatus === 'ACTIVE').length,
@@ -111,7 +126,9 @@ async function renderManage(req, res, options) {
     statuses: SELLER_STATUSES,
     categories,
     products,
-    stats
+    stats,
+    sort,
+    sortOptions: SORT_OPTIONS.seller
   });
 }
 
@@ -143,6 +160,23 @@ router.get('/products/:id/edit', async (req, res) => {
   await renderManage(req, res, { mode: 'edit', form: product });
 });
 
+/**
+ * Lỗi từ sp_product_them / sp_product_sua. Lỗi trùng tên trong cửa hàng được
+ * đặt ngay dưới ô "Tên sản phẩm"; các lỗi khác hiện ở khung thông báo đầu trang.
+ */
+function productDbError(error) {
+  const message = databaseError(error);
+  const duplicateName = message.startsWith('Cửa hàng đã có sản phẩm cùng tên') ||
+    (error?.code === 'ER_DUP_ENTRY' && /ProductName/i.test(message));
+  if (duplicateName) {
+    return {
+      fieldErrors: { ProductName: message },
+      error: 'Vui lòng sửa các ô được đánh dấu đỏ.'
+    };
+  }
+  return { error: message };
+}
+
 router.post('/products', async (req, res) => {
   const values = { ...readProductForm(req.body), ShopID: res.locals.shop.ShopID };
   const fieldErrors = validateProduct(values);
@@ -156,7 +190,7 @@ router.post('/products', async (req, res) => {
     const productId = await insertProduct(values);
     res.redirect(withMessage('/seller', 'ok', `Đã thêm sản phẩm #${productId} — ${values.ProductName}.`));
   } catch (error) {
-    await renderManage(req, res, { form: values, error: databaseError(error), status: 400 });
+    await renderManage(req, res, { form: values, ...productDbError(error), status: 400 });
   }
 });
 
@@ -180,18 +214,26 @@ router.post('/products/:id', async (req, res) => {
     await updateProduct(product.ProductID, values);
     res.redirect(withMessage('/seller', 'ok', `Đã cập nhật sản phẩm #${product.ProductID} — ${values.ProductName}.`));
   } catch (error) {
-    await renderManage(req, res, { mode: 'edit', form: values, error: databaseError(error), status: 400 });
+    await renderManage(req, res, { mode: 'edit', form: values, ...productDbError(error), status: 400 });
   }
 });
 
 router.post('/products/:id/delete', async (req, res) => {
   const product = await ownProduct(req, res);
   if (!product) return;
+  // Quay lại trang gọi (vd. trang tìm kiếm) nếu là đường dẫn nội bộ của kênh người bán.
+  let back = '/seller';
+  if (typeof req.body.back === 'string' && /^\/seller(\/|\?|$)/.test(req.body.back)) {
+    const url = new URL(req.body.back, 'http://local');
+    url.searchParams.delete('ok');
+    url.searchParams.delete('err');
+    back = url.pathname + url.search;
+  }
   try {
     await deleteProduct(product.ProductID);
-    res.redirect(withMessage('/seller', 'ok', `Đã xóa sản phẩm #${product.ProductID}.`));
+    res.redirect(withMessage(back, 'ok', `Đã xóa sản phẩm #${product.ProductID}.`));
   } catch (error) {
-    res.redirect(withMessage('/seller', 'err', databaseError(error)));
+    res.redirect(withMessage(back, 'err', databaseError(error)));
   }
 });
 
@@ -215,5 +257,47 @@ router.get('/thong-ke', (req, res) =>
     subtitle: 'Gọi thủ tục sp_tv4_thong_ke_ton_kho với cửa hàng của bạn.'
   })
 );
+
+// TV5 - câu 2.4 và 3.3
+router.get('/ke-hoach', createTv5Handler(createTv5Repository(pool), 'seller'));
+
+// ------------------------------- Đơn hàng của shop -------------------------------
+router.get('/don-hang', async (req, res) => {
+  const shopId = res.locals.shop.ShopID;
+  const status = ORDER_STATUSES.includes(req.query.status) ? req.query.status : null;
+  const [orders, counts] = await Promise.all([
+    listOrders({ shopId, status }),
+    countOrdersByStatus({ shopId })
+  ]);
+  res.render('orders', {
+    scope: 'seller',
+    basePath: '/seller/don-hang',
+    status,
+    orders,
+    counts,
+    error: queryMessage(req.query.err),
+    success: queryMessage(req.query.ok)
+  });
+});
+
+for (const [action, fn, verb] of [
+  ['xac-nhan', (shopId, id) => confirmOrder(shopId, id), 'Đã xác nhận'],
+  ['giao-hang', (shopId, id) => shipOrder(shopId, id), 'Đã bàn giao vận chuyển'],
+  ['da-giao', (shopId, id) => deliverOrder(shopId, id), 'Đã giao thành công'],
+  ['huy', (shopId, id) => cancelOrder({ shopId }, id), 'Đã hủy']
+]) {
+  router.post(`/don-hang/:id/${action}`, async (req, res) => {
+    const id = parseId(req.params.id);
+    const back = typeof req.body.back === 'string' && req.body.back.startsWith('/seller/don-hang')
+      ? req.body.back : '/seller/don-hang';
+    try {
+      if (!id) throw new Error('Mã đơn hàng không hợp lệ.');
+      await fn(res.locals.shop.ShopID, id);
+      res.redirect(withMessage(back, 'ok', `${verb} đơn hàng #${id}.`));
+    } catch (error) {
+      res.redirect(withMessage(back, 'err', databaseError(error)));
+    }
+  });
+}
 
 export default router;

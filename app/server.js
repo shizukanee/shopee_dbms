@@ -9,6 +9,12 @@ import authRouter, { exposeUser, requireRole } from './routes/auth.js';
 import buyerRouter from './routes/buyer.js';
 import sellerRouter from './routes/seller.js';
 import adminRouter from './routes/admin.js';
+import {
+  ORDER_STATUSES,
+  ORDER_STATUS_LABEL,
+  PAYMENT_METHOD_LABEL,
+  PAYMENT_STATUS_LABEL
+} from './orderRepository.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -17,8 +23,19 @@ const PORT = Number(process.env.PORT || 3000);
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 app.use(express.urlencoded({ extended: false }));
+// Express 5 để req.body = undefined khi request không có form → luôn gán object rỗng.
+app.use((req, res, next) => {
+  req.body ??= {};
+  next();
+});
 app.use(express.static(path.join(__dirname, 'public')));
 registerViewHelpers(app);
+Object.assign(app.locals, {
+  ORDER_STATUSES,
+  orderStatusLabel: ORDER_STATUS_LABEL,
+  paymentMethodLabel: PAYMENT_METHOD_LABEL,
+  paymentStatusLabel: PAYMENT_STATUS_LABEL
+});
 
 // Phiên đăng nhập (lưu trong bộ nhớ — đủ cho demo; khởi động lại server sẽ phải đăng nhập lại).
 app.use(

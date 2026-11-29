@@ -15,6 +15,8 @@ Mô phỏng cơ sở dữ liệu của một sàn thương mại điện tử (n
 | | `app/` | Câu 3.1: giao diện thêm/sửa/xóa sản phẩm (nay thuộc kênh người bán) |
 | TV4 | `TV4_2.2.1_trigger_category_leaf.sql` | Câu 2.2.1: sản phẩm chỉ được gắn với **danh mục lá** (trigger trên `PRODUCT` và `CATEGORY`) |
 | | `TV4_2.3_thu_tuc_truy_van.sql` | Câu 2.3: `sp_tv4_tim_kiem_san_pham`, `sp_tv4_thong_ke_ton_kho` |
+| TV5 | `TV5_2.4_ham_doanh_thu_nhap_hang.sql` | Câu 2.4: hai function doanh thu hàng hóa và lượng cần nhập |
+| | `TV5_demo_test_ham.sql`, `app/routes/tv5.js`, `app/views/tv5.ejs` | Câu 3.3: giao diện và kiểm thử TV5 (xem `README_TV5.md`) |
 
 ## Cấu trúc thư mục
 
@@ -41,6 +43,8 @@ Mô phỏng cơ sở dữ liệu của một sàn thương mại điện tử (n
 
 ## 1. Nạp cơ sở dữ liệu
 
+**Cảnh báo:** file TV1 có `DROP DATABASE IF EXISTS shopee_db`. Chỉ chạy toàn bộ khi tạo database demo mới hoặc đã sao lưu. Nếu nhóm đã có TV1–TV4, chỉ chạy file TV5 (bước 7).
+
 Chạy **theo đúng thứ tự**:
 
 | # | File |
@@ -51,6 +55,7 @@ Chạy **theo đúng thứ tự**:
 | 4 | `TV3_2.1_thu_tuc_PRODUCT.sql` |
 | 5 | `TV4_2.2.1_trigger_category_leaf.sql` (phải chạy sau file 1 vì dùng `FOLLOWS trg_category_bi`) |
 | 6 | `TV4_2.3_thu_tuc_truy_van.sql` |
+| 7 | `TV5_2.4_ham_doanh_thu_nhap_hang.sql` |
 
 **PowerShell** (tại thư mục gốc của repo):
 
@@ -58,7 +63,8 @@ Chạy **theo đúng thứ tự**:
 $mysql = "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe"
 foreach ($f in "TV1_1.1_create_tables_triggers.sql", "TV2_2.2.2_trigger_TotalAmount.sql",
                "TV2_napdulieu.sql", "TV3_2.1_thu_tuc_PRODUCT.sql",
-               "TV4_2.2.1_trigger_category_leaf.sql", "TV4_2.3_thu_tuc_truy_van.sql") {
+               "TV4_2.2.1_trigger_category_leaf.sql", "TV4_2.3_thu_tuc_truy_van.sql",
+               "TV5_2.4_ham_doanh_thu_nhap_hang.sql") {
   Get-Content -Encoding UTF8 $f | & $mysql -u root -p --default-character-set=utf8mb4
 }
 ```
@@ -74,6 +80,7 @@ Kiểm tra sau khi nạp:
 ```sql
 SHOW PROCEDURE STATUS WHERE Db = 'shopee_db';
 SHOW TRIGGERS FROM shopee_db;
+SHOW FUNCTION STATUS WHERE Db = 'shopee_db';
 ```
 
 ## 2. Chạy ứng dụng web
@@ -111,7 +118,10 @@ Có thể đăng nhập bằng email hoặc số điện thoại.
 | Kênh | Chức năng | Thủ tục / trigger được dùng |
 |---|---|---|
 | **Người mua** `/buyer` | Tìm sản phẩm đang bán (chỉ sản phẩm `ACTIVE` của shop `ACTIVE`/`WARNED`) | `sp_tv4_tim_kiem_san_pham` |
+| | Xem sản phẩm, giỏ hàng, sổ địa chỉ | `CART`, `CART_ITEM`, `ADDRESS` |
+| | Đặt hàng (mỗi shop 1 đơn, voucher, COD / ví / chuyển khoản), hủy đơn, xác nhận đã nhận | trigger TV1: `trg_order_bi` (sao lưu địa chỉ, voucher), `trg_orderitem_bi` (đơn giá, **trừ tồn kho**), `trg_order_au` (hủy → hoàn kho), `trg_payment_*`; trigger TV2 tính `TotalAmount` |
 | **Người bán** `/seller` | Thêm / sửa / xóa sản phẩm **của shop mình** | `sp_product_them`, `sp_product_sua`, `sp_product_xoa` + trigger danh mục lá (TV4) |
+| | Xử lý đơn: xác nhận → giao vận chuyển → đã giao (thu COD) / hủy | trigger `trg_order_bu` (không lùi trạng thái, không hủy khi đang giao), `trg_shipment_*` |
 | | Tìm kiếm, thống kê tồn kho của shop | `sp_tv4_tim_kiem_san_pham`, `sp_tv4_thong_ke_ton_kho` |
 | | Mở cửa hàng (chỉ khi đã được xác minh) | trigger `trg_shop_bi` (TV1) |
 | **Quản trị** `/admin` | Kiểm duyệt toàn sàn, gỡ sản phẩm vi phạm (`BANNED`) | `sp_tv4_tim_kiem_san_pham`, `sp_product_sua` |
@@ -146,3 +156,7 @@ Get-Content -Encoding UTF8 TV3_demo_test_thu_tuc.sql     | & $mysql -u root -p -
 Server nghe trên mọi card mạng. Máy cùng mạng LAN/Wi-Fi vào được qua `http://<IP-máy-chạy>:3000`, với điều kiện đã mở cổng 3000 trên Windows Firewall. Tài khoản demo dùng mật khẩu đơn giản, nên chỉ mở ra ngoài trong lúc demo.
 
 Xem thêm chi tiết về ứng dụng tại [`app/README.md`](app/README.md).
+
+## TV5 – Doanh thu và kế hoạch nhập hàng
+
+Truy cập `/seller/ke-hoach` hoặc `/admin/ke-hoach` sau khi đăng nhập. Xem [README_TV5.md](README_TV5.md) để demo, kiểm thử và đọc giải thích nghiệp vụ.

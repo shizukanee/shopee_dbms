@@ -156,6 +156,15 @@
             <h2>Danh sách sản phẩm</h2>
             <p class="card-sub"><%= products.length %> sản phẩm · bấm “Sửa” hoặc “Xóa” trên từng dòng</p>
           </div>
+          <form method="get" action="/seller" class="sort-form">
+            <label for="sort">Sắp xếp</label>
+            <select id="sort" name="sort" data-autosubmit>
+              <% sortOptions.forEach(([key, label]) => { %>
+                <option value="<%= key %>" <%= sort === key ? 'selected' : '' %>><%= label %></option>
+              <% }) %>
+            </select>
+            <noscript><button type="submit" class="btn small ghost">Áp dụng</button></noscript>
+          </form>
         </div>
 
         <div class="table-wrap">

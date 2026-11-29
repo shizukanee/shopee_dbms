@@ -1,0 +1,109 @@
+<%- include('../partials/header', { pageTitle: 'Thanh toán' }) %>
+  <main class="container narrow">
+    <p class="crumb"><a class="link" href="/buyer/gio-hang">← Giỏ hàng</a></p>
+    <div class="page-head">
+      <div>
+        <h1>Thanh toán</h1>
+        <p><%= groups.length %> cửa hàng → <%= groups.length %> đơn hàng. Giá, tồn kho và voucher
+           được CSDL kiểm tra lại khi bấm “Đặt hàng”.</p>
+      </div>
+    </div>
+
+    <%- include('../partials/alerts') %>
+
+    <form method="post" action="/buyer/thanh-toan" novalidate>
+      <% keys.forEach((k) => { %><input type="hidden" name="sel" value="<%= k %>"><% }) %>
+
+      <!-- Địa chỉ -->
+      <section class="card">
+        <div class="card-head">
+          <h2>📍 Địa chỉ nhận hàng</h2>
+          <a class="link" href="/buyer/dia-chi?back=<%= encodeURIComponent('/buyer/thanh-toan?' + keys.map((k) => 'sel=' + k).join('&')) %>">+ Thêm địa chỉ</a>
+        </div>
+        <% if (addresses.length === 0) { %>
+          <div class="notice danger">Bạn chưa có địa chỉ nhận hàng. Hãy thêm địa chỉ trước khi đặt.</div>
+        <% } %>
+        <div class="address-list">
+          <% addresses.forEach((a) => { %>
+            <label class="address-option">
+              <input type="radio" name="AddressID" value="<%= a.AddressID %>"
+                     <%= Number(form.AddressID) === Number(a.AddressID) ? 'checked' : '' %>>
+              <span>
+                <strong><%= a.RecipientName %></strong> · <%= a.Phone %>
+                <% if (a.IsDefault) { %><span class="badge status-ACTIVE">Mặc định</span><% } %>
+                <small><%= a.DetailAddress %>, <%= a.Ward %>, <%= a.Province %></small>
+              </span>
+            </label>
+          <% }) %>
+        </div>
+      </section>
+
+      <!-- Từng đơn theo cửa hàng -->
+      <% groups.forEach((g) => { %>
+        <section class="card">
+          <div class="card-head"><h2>🏪 <%= g.ShopName %></h2></div>
+          <% if (g.problems.length) { %>
+            <div class="notice danger"><%= g.problems.join(' · ') %></div>
+          <% } %>
+          <table class="plain-table">
+            <tbody>
+              <% g.items.forEach((i) => { %>
+                <tr>
+                  <td>
+                    <div class="product-name"><%= i.ProductName %></div>
+                    <div class="product-desc"><%= [i.Color, i.Size].filter(Boolean).join(' · ') || 'Mặc định' %></div>
+                  </td>
+                  <td class="num muted"><%= formatVnd(i.Price) %> × <%= i.Quantity %></td>
+                  <td class="num"><%= formatVnd(i.LineTotal) %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+
+          <div class="voucher-row">
+            <label for="voucher_<%= g.ShopID %>">Mã giảm giá</label>
+            <input id="voucher_<%= g.ShopID %>" name="voucher_<%= g.ShopID %>" maxlength="30"
+                   placeholder="VD: GIAM10" value="<%= g.voucherCode %>"
+                   class="<%= g.voucherError ? 'invalid' : '' %>">
+            <button type="submit" name="action" value="preview" class="btn small ghost">Áp dụng</button>
+          </div>
+          <% if (g.voucherError) { %><p class="field-error"><%= g.voucherError %></p><% } %>
+
+          <dl class="summary">
+            <dt>Tiền hàng</dt><dd><%= formatVnd(g.subtotal) %></dd>
+            <dt>Phí vận chuyển</dt><dd><%= formatVnd(g.shippingFee) %></dd>
+            <% if (g.discount) { %>
+              <dt>Giảm giá (<%= g.voucher.Code %>)</dt><dd class="discount">−<%= formatVnd(g.discount) %></dd>
+            <% } %>
+            <dt class="total">Thành tiền</dt><dd class="total"><%= formatVnd(g.total) %></dd>
+          </dl>
+        </section>
+      <% }) %>
+
+      <!-- Thanh toán -->
+      <section class="card">
+        <div class="card-head"><h2>💳 Phương thức thanh toán</h2></div>
+        <div class="method-list">
+          <% Object.entries(methods).forEach(([value, label]) => { %>
+            <label class="method-option">
+              <input type="radio" name="Method" value="<%= value %>" <%= form.Method === value ? 'checked' : '' %>>
+              <span><%= label %></span>
+            </label>
+          <% }) %>
+        </div>
+        <p class="hint">Mô phỏng: ví điện tử / chuyển khoản được ghi nhận <em>thanh toán thành công</em> ngay;
+           COD được thu khi người bán xác nhận đã giao.</p>
+
+        <div class="field">
+          <label for="Note">Ghi chú cho người bán</label>
+          <input id="Note" name="Note" maxlength="500" value="<%= form.Note %>" placeholder="VD: Giao giờ hành chính">
+        </div>
+      </section>
+
+      <div class="checkout-bar card">
+        <span>Tổng thanh toán: <strong class="grand-total"><%= formatVnd(grandTotal) %></strong></span>
+        <button type="submit" name="action" value="place" class="btn primary"
+                <%= addresses.length === 0 ? 'disabled' : '' %>>Đặt hàng</button>
+      </div>
+    </form>
+<%- include('../partials/footer') %>

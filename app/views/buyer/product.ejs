@@ -1,0 +1,71 @@
+<%- include('../partials/header', { pageTitle: product.ProductName }) %>
+  <main class="container narrow">
+    <p class="crumb"><a class="link" href="/buyer">← Tìm sản phẩm</a></p>
+
+    <%- include('../partials/alerts') %>
+
+    <section class="card product-detail">
+      <div class="pd-head">
+        <div>
+          <h1><%= product.ProductName %></h1>
+          <p class="card-sub">
+            <%= product.ShopName %> · <%= product.CategoryName %> · Đăng ngày <%= formatDateTime(product.PostedDate) %>
+          </p>
+        </div>
+        <% const prices = product.variants.map((v) => Number(v.Price)); %>
+        <div class="pd-price">
+          <% if (prices.length) { %>
+            <%= Math.min(...prices) === Math.max(...prices)
+                  ? formatVnd(prices[0])
+                  : formatVnd(Math.min(...prices)) + ' – ' + formatVnd(Math.max(...prices)) %>
+          <% } %>
+        </div>
+      </div>
+
+      <% if (product.Description) { %>
+        <p class="pd-desc"><%= product.Description %></p>
+      <% } %>
+
+      <% if (ownShop) { %>
+        <div class="notice">Đây là sản phẩm của cửa hàng bạn, nên không thể tự mua.</div>
+      <% } else if (product.variants.length === 0) { %>
+        <div class="notice">Sản phẩm chưa có phân loại để bán.</div>
+      <% } else { %>
+        <form method="post" action="/buyer/gio-hang/them" class="buy-form">
+          <input type="hidden" name="ProductID" value="<%= product.ProductID %>">
+
+          <fieldset class="variant-pick">
+            <legend>Chọn phân loại</legend>
+            <% let firstAvailable = product.variants.find((v) => v.StockQuantity > 0); %>
+            <% product.variants.forEach((v) => { %>
+              <label class="variant-option <%= v.StockQuantity === 0 ? 'soldout' : '' %>">
+                <input type="radio" name="VariantID" value="<%= v.VariantID %>"
+                       data-stock="<%= v.StockQuantity %>"
+                       <%= v.StockQuantity === 0 ? 'disabled' : '' %>
+                       <%= firstAvailable && firstAvailable.VariantID === v.VariantID ? 'checked' : '' %>>
+                <span>
+                  <strong><%= [v.Color, v.Size].filter(Boolean).join(' · ') || 'Mặc định' %></strong>
+                  <small><%= formatVnd(v.Price) %> ·
+                    <%= v.StockQuantity === 0 ? 'Hết hàng' : 'Còn ' + formatNumber(v.StockQuantity) %></small>
+                </span>
+              </label>
+            <% }) %>
+          </fieldset>
+
+          <% if (firstAvailable) { %>
+            <div class="qty-row">
+              <label for="Quantity">Số lượng</label>
+              <input id="Quantity" name="Quantity" type="number" min="1"
+                     max="<%= firstAvailable.StockQuantity %>" value="1" required>
+            </div>
+            <div class="form-actions">
+              <button type="submit" name="action" value="cart" class="btn ghost">🛒 Thêm vào giỏ hàng</button>
+              <button type="submit" name="action" value="buy" class="btn primary">Mua ngay</button>
+            </div>
+          <% } else { %>
+            <div class="notice danger">Tất cả phân loại đã hết hàng.</div>
+          <% } %>
+        </form>
+      <% } %>
+    </section>
+<%- include('../partials/footer') %>

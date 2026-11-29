@@ -133,12 +133,41 @@
     if (event.key === 'Escape') closeModal();
   });
 
+  /* ------------- Ô "Sắp xếp": đổi lựa chọn là gửi form ngay ------------- */
+  document.querySelectorAll('select[data-autosubmit]').forEach((select) => {
+    select.addEventListener('change', () => select.form.requestSubmit());
+  });
+
   /* ------------------- Xác nhận trước khi gửi (gỡ, từ chối) ------------------- */
   document.querySelectorAll('form[data-confirm]').forEach((f) => {
     f.addEventListener('submit', (event) => {
       if (!window.confirm(f.dataset.confirm)) event.preventDefault();
     });
   });
+
+  /* ------------- Chi tiết sản phẩm: giới hạn số lượng theo tồn kho phân loại ------------- */
+  const qty = document.getElementById('Quantity');
+  document.querySelectorAll('input[name="VariantID"]').forEach((radio) => {
+    radio.addEventListener('change', () => {
+      if (!qty) return;
+      qty.max = radio.dataset.stock;
+      if (Number(qty.value) > Number(qty.max)) qty.value = qty.max;
+    });
+  });
+
+  /* ------------------ Giỏ hàng: tạm tính theo các món được chọn ------------------ */
+  const subtotalEl = document.getElementById('cartSubtotal');
+  if (subtotalEl) {
+    const boxes = document.querySelectorAll('input[name="sel"][data-line-total]');
+    const fmt = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', maximumFractionDigits: 0 });
+    const recalc = () => {
+      let sum = 0;
+      boxes.forEach((b) => { if (b.checked) sum += Number(b.dataset.lineTotal); });
+      subtotalEl.textContent = fmt.format(sum);
+    };
+    boxes.forEach((b) => b.addEventListener('change', recalc));
+    recalc();
+  }
 
   /* --------------- Đăng ký: chỉ hiện ô mã số thuế khi chọn Người bán --------------- */
   const registerForm = document.getElementById('registerForm');

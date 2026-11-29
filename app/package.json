@@ -10,7 +10,10 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "seed-demo": "node scripts/seed-demo.js"
+    "seed-demo": "node scripts/seed-demo.js",
+    "test:tv5": "node --test tests/tv5.unit.test.js",
+    "test:tv5:mysql": "node --test tests/tv5.mysql.test.js",
+    "test:tv5:http": "node --test tests/tv5.http.test.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

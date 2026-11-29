@@ -1,0 +1,74 @@
+<%- include('partials/header', { pageTitle: title }) %>
+<main class="container tv5-page">
+  <div class="page-head">
+    <div><h1><%= title %></h1><p>TV5 · Câu 2.4 và 3.3 · Tính trực tiếp bằng hai MySQL Function.</p></div>
+  </div>
+  <%- include('partials/alerts', { success: null }) %>
+  <section class="card filter-card">
+    <% if (scope === 'admin') { %>
+    <form class="filter-bar" method="get" action="<%= basePath %>">
+      <div class="field grow"><label for="shopId">Cửa hàng cần phân tích</label>
+        <select id="shopId" name="shopId" required>
+          <option value="">-- Chọn cửa hàng --</option>
+          <% shops.forEach(s => { %><option value="<%= s.ShopID %>" <%= String(s.ShopID) === form.shopId ? 'selected' : '' %>><%= s.ShopName %> (#<%= s.ShopID %>)</option><% }) %>
+        </select>
+      </div><button class="btn primary" type="submit">Chọn cửa hàng</button>
+    </form>
+    <% } %>
+    <% if (shop) { %><p class="tv5-shop"><strong><%= shop.ShopName %></strong> · Shop #<%= shop.ShopID %> · <%= shopStatusLabel[shop.ShopStatus] || shop.ShopStatus %></p><% } %>
+    <% if (!shop) { %><p class="card-sub">Chọn cửa hàng để xem các công cụ phân tích.</p><% } %>
+  </section>
+  <% if (shop) { %>
+  <div class="tv5-grid">
+    <section class="card tv5-tool">
+      <div class="card-head"><div><span class="tv5-kicker">FUNCTION 01</span><h2>Doanh thu hàng hóa</h2><p class="card-sub">Đơn COMPLETED, theo ngày đặt hàng; trừ voucher, không gồm phí ship.</p></div></div>
+      <form method="get" action="<%= basePath %>">
+        <% if (scope === 'admin') { %><input type="hidden" name="shopId" value="<%= shop.ShopID %>"><% } %>
+        <input type="hidden" name="action" value="revenue">
+        <div class="tv5-dates">
+          <div class="field"><label for="from">Từ ngày</label><input id="from" name="from" type="date" min="1000-01-01" max="9999-12-31" value="<%= form.from %>" required></div>
+          <div class="field"><label for="to">Đến ngày (bao gồm)</label><input id="to" name="to" type="date" min="1000-01-01" max="9999-12-31" value="<%= form.to %>" required></div>
+        </div>
+        <button type="submit" class="btn primary">Tính doanh thu</button>
+      </form>
+      <div class="tv5-result" id="revenue-result" aria-live="polite">
+        <span class="stat-label">Doanh thu sau giảm giá</span>
+        <% if (revenue !== null) { %><strong><%= formatTv5(revenue) %> ₫</strong><small><%= form.from %> đến <%= form.to %></small>
+        <% } else { %><p class="card-sub">Chưa tính · Chọn khoảng ngày.</p><% } %>
+      </div>
+      <p class="tv5-note">Giá tại thời điểm đặt hàng (ORDER_ITEM.UnitPrice), không sử dụng giá bán hiện tại. Không phải lợi nhuận hoặc dòng tiền thực nhận.</p>
+      <code class="tv5-function">fn_tv5_doanh_thu_shop(shop_id, tu_ngay, den_ngay)</code>
+    </section>
+    <section class="card tv5-tool">
+      <div class="card-head"><div><span class="tv5-kicker">FUNCTION 02</span><h2>Kế hoạch nhập hàng</h2><p class="card-sub">Tính số lượng thiếu để từng phân loại đạt mức tồn mục tiêu.</p></div></div>
+      <form method="get" action="<%= basePath %>">
+        <% if (scope === 'admin') { %><input type="hidden" name="shopId" value="<%= shop.ShopID %>"><% } %>
+        <input type="hidden" name="action" value="restock">
+        <div class="field"><label for="productId">Sản phẩm</label>
+          <select id="productId" name="productId" required>
+            <option value="">-- Chọn sản phẩm --</option>
+            <% products.forEach(p => { %><option value="<%= p.ProductID %>" <%= String(p.ProductID) === form.productId ? 'selected' : '' %>><%= p.ProductName %> (#<%= p.ProductID %> · <%= productStatusLabel[p.ProductStatus] || p.ProductStatus %>)</option><% }) %>
+          </select></div>
+        <div class="field"><label for="target">Tồn mục tiêu / phân loại</label><input id="target" name="target" type="number" min="0" max="2147483647" step="1" value="<%= form.target %>" required></div>
+        <button type="submit" class="btn primary" <%= products.length ? '' : 'disabled' %>>Tính lượng cần nhập</button>
+        <% if (!products.length) { %><p class="card-sub">Cửa hàng chưa có sản phẩm.</p><% } %>
+      </form>
+      <div class="tv5-result" id="restock-result" aria-live="polite">
+        <span class="stat-label">Tổng số lượng cần nhập</span>
+        <% if (restock !== null) { %><strong><%= formatTv5(restock.total) %> sản phẩm</strong><small><%= restock.product.ProductName %> · Mục tiêu <%= formatTv5(restock.target) %>/phân loại</small>
+        <% } else { %><p class="card-sub">Chưa tính · Chọn sản phẩm và mức tồn.</p><% } %>
+      </div>
+      <p class="tv5-note">Chỉ đề xuất số lượng; không tự cập nhật tồn kho hoặc tạo đơn nhập hàng. Kiểm tra trạng thái sản phẩm trước khi nhập.</p>
+      <code class="tv5-function">fn_tv5_so_luong_can_nhap(product_id, muc_ton_muc_tieu)</code>
+    </section>
+  </div>
+  <% if (restock !== null) { %>
+  <section class="card tv5-breakdown">
+    <div class="card-head"><div><h2>Chi tiết theo phân loại</h2><p class="card-sub">Thiếu = max(0, mục tiêu − tồn hiện tại). Không bù trừ giữa các phân loại.</p></div></div>
+    <% if (!restock.variants.length) { %><p class="card-sub">Sản phẩm chưa có phân loại. Kết quả 0 không có nghĩa là đủ hàng.</p><% } else { %>
+    <div class="table-wrap"><table><thead><tr><th>Mã phân loại</th><th>Màu</th><th>Kích cỡ</th><th class="num">Tồn hiện tại</th><th class="num">Mục tiêu</th><th class="num">Cần nhập</th></tr></thead><tbody>
+      <% restock.variants.forEach(v => { %><tr><td>#<%= v.VariantID %></td><td><%= v.Color || '—' %></td><td><%= v.Size || '—' %></td><td class="num"><%= formatTv5(v.StockQuantity) %></td><td class="num"><%= formatTv5(restock.target) %></td><td class="num"><strong class="<%= Number(v.RequiredQuantity) > 0 ? 'tv5-short' : '' %>"><%= formatTv5(v.RequiredQuantity) %></strong></td></tr><% }) %>
+    </tbody></table></div><% } %>
+  </section><% } %>
+  <% } %>
+<%- include('partials/footer') %>

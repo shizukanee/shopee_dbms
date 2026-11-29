@@ -60,6 +60,15 @@
           </div>
         <% } %>
 
+        <div class="field">
+          <label for="sort">Sắp xếp</label>
+          <select id="sort" name="sort" data-autosubmit>
+            <% sortOptions.forEach(([key, label]) => { %>
+              <option value="<%= key %>" <%= sort === key ? 'selected' : '' %>><%= label %></option>
+            <% }) %>
+          </select>
+        </div>
+
         <div class="filter-actions">
           <button type="submit" class="btn primary">Tìm</button>
           <a class="btn ghost" href="<%= basePath %>">Xóa lọc</a>
@@ -88,7 +97,7 @@
               <% if (scope !== 'buyer') { %><th>Trạng thái</th><% } %>
               <th class="num">Giá bán</th>
               <th class="num"><%= scope === 'buyer' ? 'Còn hàng' : 'Tồn kho' %></th>
-              <% if (scope !== 'buyer') { %><th class="actions-head"></th><% } %>
+              <th class="actions-head"></th>
             </tr>
           </thead>
           <tbody>
@@ -100,7 +109,11 @@
               <tr>
                 <td class="mono">#<%= p.ProductID %></td>
                 <td>
-                  <div class="product-name"><%= p.ProductName %></div>
+                  <% if (scope === 'buyer') { %>
+                    <a class="product-name link-plain" href="/buyer/san-pham/<%= p.ProductID %>"><%= p.ProductName %></a>
+                  <% } else { %>
+                    <div class="product-name"><%= p.ProductName %></div>
+                  <% } %>
                   <div class="product-desc">
                     <%= truncate(p.Description, 48) || '—' %>
                     <span class="meta-sep">·</span>
@@ -140,11 +153,22 @@
                     </span>
                   <% } %>
                 </td>
-                <% if (scope === 'seller') { %>
+                <% if (scope === 'buyer') { %>
+                  <td class="actions">
+                    <a class="btn small <%= stock === 0 ? 'ghost' : 'primary' %>" href="/buyer/san-pham/<%= p.ProductID %>">
+                      <%= stock === 0 ? 'Xem' : 'Mua' %>
+                    </a>
+                  </td>
+                <% } else if (scope === 'seller') { %>
                   <td class="actions">
                     <% if (p.ProductStatus !== 'BANNED') { %>
                       <a class="btn small ghost" href="/seller/products/<%= p.ProductID %>/edit">Sửa</a>
                     <% } %>
+                    <form method="post" action="/seller/products/<%= p.ProductID %>/delete"
+                          data-confirm="Xóa sản phẩm #<%= p.ProductID %> “<%= p.ProductName %>”? Chỉ xóa được sản phẩm chưa từng bán và không nằm trong giỏ hàng nào.">
+                      <input type="hidden" name="back" value="<%= currentUrl %>">
+                      <button type="submit" class="btn small danger-ghost">Xóa</button>
+                    </form>
                   </td>
                 <% } else if (scope === 'admin') { %>
                   <td class="actions">

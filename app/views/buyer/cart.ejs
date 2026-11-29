@@ -1,0 +1,82 @@
+<%- include('../partials/header', { pageTitle: 'Giỏ hàng' }) %>
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1>Giỏ hàng</h1>
+        <p>Chọn sản phẩm muốn mua. Mỗi cửa hàng sẽ được tạo thành một đơn hàng riêng.</p>
+      </div>
+    </div>
+
+    <%- include('../partials/alerts') %>
+
+    <% if (items.length === 0) { %>
+      <section class="card empty-card">
+        <p>Giỏ hàng đang trống.</p>
+        <a class="btn primary" href="/buyer">Đi mua sắm</a>
+      </section>
+    <% } else { %>
+      <% const shops = [...new Map(items.map((i) => [i.ShopID, i.ShopName])).entries()]; %>
+
+      <!-- Form chọn món để thanh toán (các checkbox bên dưới thuộc form này qua thuộc tính form=) -->
+      <form id="checkoutForm" method="get" action="/buyer/thanh-toan"></form>
+
+      <% shops.forEach(([shopId, shopName]) => { %>
+        <section class="card cart-shop">
+          <div class="card-head"><h2>🏪 <%= shopName %></h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="check-col"></th>
+                  <th>Sản phẩm</th>
+                  <th class="num">Đơn giá</th>
+                  <th class="num">Số lượng</th>
+                  <th class="num">Thành tiền</th>
+                  <th class="actions-head"></th>
+                </tr>
+              </thead>
+              <tbody>
+                <% items.filter((i) => i.ShopID === shopId).forEach((i) => { %>
+                  <tr class="<%= i.problem ? 'row-disabled' : '' %>">
+                    <td class="check-col">
+                      <input type="checkbox" name="sel" value="<%= i.key %>" form="checkoutForm"
+                             data-line-total="<%= i.LineTotal %>"
+                             <%= i.problem ? 'disabled' : 'checked' %>>
+                    </td>
+                    <td>
+                      <a class="product-name link-plain" href="/buyer/san-pham/<%= i.ProductID %>"><%= i.ProductName %></a>
+                      <div class="product-desc">
+                        <%= [i.Color, i.Size].filter(Boolean).join(' · ') || 'Mặc định' %>
+                        <% if (i.problem) { %> · <span class="stock-out"><%= i.problem %></span><% } %>
+                      </div>
+                    </td>
+                    <td class="num"><%= formatVnd(i.Price) %></td>
+                    <td class="num">
+                      <form method="post" action="/buyer/gio-hang/cap-nhat" class="qty-form">
+                        <input type="hidden" name="key" value="<%= i.key %>">
+                        <input type="number" name="Quantity" min="0" max="999" value="<%= i.Quantity %>"
+                               class="qty-input" aria-label="Số lượng">
+                        <button type="submit" class="btn small ghost">Lưu</button>
+                      </form>
+                    </td>
+                    <td class="num"><strong><%= formatVnd(i.LineTotal) %></strong></td>
+                    <td class="actions">
+                      <form method="post" action="/buyer/gio-hang/cap-nhat">
+                        <input type="hidden" name="key" value="<%= i.key %>">
+                        <button type="submit" name="action" value="remove" class="btn small danger-ghost">Xóa</button>
+                      </form>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      <% }) %>
+
+      <div class="checkout-bar card">
+        <span>Tạm tính (chưa gồm phí vận chuyển): <strong id="cartSubtotal">—</strong></span>
+        <button type="submit" form="checkoutForm" class="btn primary">Mua hàng →</button>
+      </div>
+    <% } %>
+<%- include('../partials/footer') %>

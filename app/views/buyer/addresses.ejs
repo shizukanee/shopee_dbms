@@ -1,0 +1,78 @@
+<%- include('../partials/header', { pageTitle: 'Địa chỉ nhận hàng' }) %>
+  <main class="container narrow">
+    <% if (back) { %><p class="crumb"><a class="link" href="<%= back %>">← Quay lại thanh toán</a></p><% } %>
+    <div class="page-head">
+      <div>
+        <h1>Địa chỉ nhận hàng</h1>
+        <p>Địa chỉ được sao lưu vào đơn hàng tại thời điểm đặt (trigger <code>trg_order_bi</code>), nên sửa sổ địa chỉ không làm đổi các đơn cũ.</p>
+      </div>
+    </div>
+
+    <%- include('../partials/alerts') %>
+
+    <section class="card">
+      <div class="card-head"><h2>Sổ địa chỉ</h2></div>
+      <% if (addresses.length === 0) { %>
+        <p class="muted">Chưa có địa chỉ nào.</p>
+      <% } %>
+      <div class="address-list">
+        <% addresses.forEach((a) => { %>
+          <div class="address-option static">
+            <span>
+              <strong><%= a.RecipientName %></strong> · <%= a.Phone %>
+              <% if (a.IsDefault) { %><span class="badge status-ACTIVE">Mặc định</span><% } %>
+              <small><%= a.DetailAddress %>, <%= a.Ward %>, <%= a.Province %></small>
+            </span>
+            <% if (!a.IsDefault) { %>
+              <form method="post" action="/buyer/dia-chi/<%= a.AddressID %>/mac-dinh">
+                <button type="submit" class="btn small ghost">Đặt mặc định</button>
+              </form>
+            <% } %>
+          </div>
+        <% }) %>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Thêm địa chỉ</h2></div>
+      <form method="post" action="/buyer/dia-chi" novalidate>
+        <input type="hidden" name="back" value="<%= back %>">
+        <div class="grid-2">
+          <div class="field">
+            <label for="RecipientName">Người nhận <span class="req">*</span></label>
+            <input id="RecipientName" name="RecipientName" maxlength="100" value="<%= form.RecipientName %>"
+                   class="<%= fieldErrors.RecipientName ? 'invalid' : '' %>">
+            <p class="field-error"><%= fieldErrors.RecipientName || '' %></p>
+          </div>
+          <div class="field">
+            <label for="Phone">Số điện thoại <span class="req">*</span></label>
+            <input id="Phone" name="Phone" inputmode="numeric" maxlength="10" placeholder="0xxxxxxxxx"
+                   value="<%= form.Phone %>" class="<%= fieldErrors.Phone ? 'invalid' : '' %>">
+            <p class="field-error"><%= fieldErrors.Phone || '' %></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="DetailAddress">Số nhà, tên đường <span class="req">*</span></label>
+          <input id="DetailAddress" name="DetailAddress" maxlength="255" value="<%= form.DetailAddress %>"
+                 class="<%= fieldErrors.DetailAddress ? 'invalid' : '' %>">
+          <p class="field-error"><%= fieldErrors.DetailAddress || '' %></p>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="Ward">Phường / xã <span class="req">*</span></label>
+            <input id="Ward" name="Ward" maxlength="100" value="<%= form.Ward %>"
+                   class="<%= fieldErrors.Ward ? 'invalid' : '' %>">
+            <p class="field-error"><%= fieldErrors.Ward || '' %></p>
+          </div>
+          <div class="field">
+            <label for="Province">Tỉnh / thành phố <span class="req">*</span></label>
+            <input id="Province" name="Province" maxlength="100" value="<%= form.Province %>"
+                   class="<%= fieldErrors.Province ? 'invalid' : '' %>">
+            <p class="field-error"><%= fieldErrors.Province || '' %></p>
+          </div>
+        </div>
+        <label class="check-line"><input type="checkbox" name="IsDefault" <%= form.IsDefault ? 'checked' : '' %>> Đặt làm địa chỉ mặc định</label>
+        <div class="form-actions"><button type="submit" class="btn primary">Lưu địa chỉ</button></div>
+      </form>
+    </section>
+<%- include('../partials/footer') %>

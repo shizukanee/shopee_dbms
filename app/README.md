@@ -127,12 +127,10 @@ mysql -u root -p --default-character-set=utf8mb4 --force < TV3_demo_test_thu_tuc
 
 `--force` cần thiết để mysql tiếp tục sau các lệnh cố ý gây lỗi.
 
-## 5. Ghi chú cho TV4 / TV5
+## 5. TV4 / TV5
 
-- Ứng dụng đã tách lớp: `productRepository.js` là nơi duy nhất gọi thủ tục.
-  Khi TV4 hoàn thành 2 thủ tục câu 2.3, chỉ cần thêm hàm gọi procedure vào file này
-  và dùng cho màn hình danh sách 3.2.
-- Bảng đã chọn cho câu 2.1 là `PRODUCT`; các thủ tục câu 2.3 cần có ít nhất 1 thủ tục
-  liên quan `PRODUCT` (theo yêu cầu đề).
-- Database mặc định: `shopee_db`; mật khẩu để trong `.env` (không hard-code).
-- Nếu đổi cổng web: sửa `PORT` trong `.env`.
+- TV4 đã tích hợp tại `/seller/tim-kiem`, `/seller/thong-ke` và kênh quản trị.
+- TV5 tại `/seller/ke-hoach`, `/admin/ke-hoach`, gọi hai stored function bằng `tv5Repository.js`.
+- Nạp `../TV5_2.4_ham_doanh_thu_nhap_hang.sql` sau TV1–TV4.
+- Xem `../README_TV5.md` để biết demo và cách chạy các test.
+- Database mặc định `shopee_db`; mật khẩu trong `.env`, đổi `PORT` nếu cần.

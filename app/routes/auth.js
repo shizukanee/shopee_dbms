@@ -24,16 +24,24 @@ export const CHANNEL_HOME = {
 
 /** Menu của từng kênh (hiển thị trên thanh trên cùng). */
 const CHANNEL_NAV = {
-  buyer: [{ href: '/buyer', label: 'Tìm sản phẩm' }],
+  buyer: [
+    { href: '/buyer', label: 'Tìm sản phẩm', also: ['/buyer/san-pham'] },
+    { href: '/buyer/gio-hang', label: 'Giỏ hàng', badge: 'cartCount', also: ['/buyer/thanh-toan'] },
+    { href: '/buyer/don-mua', label: 'Đơn mua' },
+    { href: '/buyer/dia-chi', label: 'Địa chỉ' }
+  ],
   seller: [
-    { href: '/seller', label: 'Sản phẩm của tôi' },
+    { href: '/seller', label: 'Sản phẩm của tôi', also: ['/seller/products'] },
+    { href: '/seller/don-hang', label: 'Đơn hàng' },
     { href: '/seller/tim-kiem', label: 'Tìm kiếm' },
     { href: '/seller/thong-ke', label: 'Thống kê tồn kho' },
+    { href: '/seller/ke-hoach', label: 'Doanh thu & nhập hàng' },
     { href: '/seller/cua-hang', label: 'Cửa hàng' }
   ],
   admin: [
     { href: '/admin', label: 'Kiểm duyệt sản phẩm' },
     { href: '/admin/thong-ke', label: 'Thống kê tồn kho' },
+    { href: '/admin/ke-hoach', label: 'Doanh thu & nhập hàng' },
     { href: '/admin/nguoi-ban', label: 'Duyệt người bán' }
   ]
 };

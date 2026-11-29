@@ -1,3 +1,4 @@
+-- Active: 1795604678545@@127.0.0.1@3306@shopee_db
 -- =====================================================================
 -- BTL2 HỆ CSDL - CÂU 2.2.2: TRIGGER TÍNH THUỘC TÍNH DẪN XUẤT
 -- Thuộc tính dẫn xuất: ORDER.TotalAmount (tổng giá trị đơn hàng)

@@ -1,0 +1,273 @@
+
+> shopee-btl2@1.0.0 test:tv5
+> node --test tests/tv5.unit.test.js
+
+TAP version 13
+# `scope` option is deprecated and will be removed in EJS 3
+# Subtest: date "2024-02-29"
+ok 1 - date "2024-02-29"
+  ---
+  duration_ms: 1.209727
+  type: 'test'
+  ...
+# Subtest: date "2026-02-29"
+ok 2 - date "2026-02-29"
+  ---
+  duration_ms: 0.166371
+  type: 'test'
+  ...
+# Subtest: date "2026-02-30"
+ok 3 - date "2026-02-30"
+  ---
+  duration_ms: 0.068343
+  type: 'test'
+  ...
+# Subtest: date "2026-13-01"
+ok 4 - date "2026-13-01"
+  ---
+  duration_ms: 0.10625
+  type: 'test'
+  ...
+# Subtest: date "0999-01-01"
+ok 5 - date "0999-01-01"
+  ---
+  duration_ms: 0.062905
+  type: 'test'
+  ...
+# Subtest: date "9999-12-31"
+ok 6 - date "9999-12-31"
+  ---
+  duration_ms: 0.068374
+  type: 'test'
+  ...
+# Subtest: date "2026-1-01"
+ok 7 - date "2026-1-01"
+  ---
+  duration_ms: 0.050326
+  type: 'test'
+  ...
+# Subtest: date ["2026-01-01"]
+ok 8 - date ["2026-01-01"]
+  ---
+  duration_ms: 0.043246
+  type: 'test'
+  ...
+# Subtest: int "0"
+ok 9 - int "0"
+  ---
+  duration_ms: 0.298992
+  type: 'test'
+  ...
+# Subtest: int "2147483647"
+ok 10 - int "2147483647"
+  ---
+  duration_ms: 0.336448
+  type: 'test'
+  ...
+# Subtest: int "2147483648"
+ok 11 - int "2147483648"
+  ---
+  duration_ms: 0.107993
+  type: 'test'
+  ...
+# Subtest: int "1.5"
+ok 12 - int "1.5"
+  ---
+  duration_ms: 0.045228
+  type: 'test'
+  ...
+# Subtest: int "-1"
+ok 13 - int "-1"
+  ---
+  duration_ms: 0.032839
+  type: 'test'
+  ...
+# Subtest: int "1e2"
+ok 14 - int "1e2"
+  ---
+  duration_ms: 0.028924
+  type: 'test'
+  ...
+# Subtest: int ""
+ok 15 - int ""
+  ---
+  duration_ms: 0.034251
+  type: 'test'
+  ...
+# Subtest: int ["3"]
+ok 16 - int ["3"]
+  ---
+  duration_ms: 0.030035
+  type: 'test'
+  ...
+# Subtest: seller cannot override shop in URL
+ok 17 - seller cannot override shop in URL
+  ---
+  duration_ms: 0.907981
+  type: 'test'
+  ...
+# Subtest: seller without shop redirects
+ok 18 - seller without shop redirects
+  ---
+  duration_ms: 0.125129
+  type: 'test'
+  ...
+# Subtest: admin chooses selected shop
+ok 19 - admin chooses selected shop
+  ---
+  duration_ms: 0.163807
+  type: 'test'
+  ...
+# Subtest: admin must choose shop
+ok 20 - admin must choose shop
+  ---
+  duration_ms: 0.274023
+  type: 'test'
+  ...
+# Subtest: admin initial view allowed
+ok 21 - admin initial view allowed
+  ---
+  duration_ms: 1.181614
+  type: 'test'
+  ...
+# Subtest: unknown admin shop blocked
+ok 22 - unknown admin shop blocked
+  ---
+  duration_ms: 0.115244
+  type: 'test'
+  ...
+# Subtest: wrong date order does not query revenue
+ok 23 - wrong date order does not query revenue
+  ---
+  duration_ms: 0.105839
+  type: 'test'
+  ...
+# Subtest: bad date blocked
+ok 24 - bad date blocked
+  ---
+  duration_ms: 0.088313
+  type: 'test'
+  ...
+# Subtest: restock calls repository with selected product and target
+ok 25 - restock calls repository with selected product and target
+  ---
+  duration_ms: 0.382307
+  type: 'test'
+  ...
+# Subtest: seller cannot query another shop product
+ok 26 - seller cannot query another shop product
+  ---
+  duration_ms: 0.127723
+  type: 'test'
+  ...
+# Subtest: admin cannot mix shop and product
+ok 27 - admin cannot mix shop and product
+  ---
+  duration_ms: 0.101302
+  type: 'test'
+  ...
+# Subtest: zero target valid
+ok 28 - zero target valid
+  ---
+  duration_ms: 0.090436
+  type: 'test'
+  ...
+# Subtest: negative target invalid
+ok 29 - negative target invalid
+  ---
+  duration_ms: 0.073431
+  type: 'test'
+  ...
+# Subtest: duplicate query rejected
+ok 30 - duplicate query rejected
+  ---
+  duration_ms: 0.140683
+  type: 'test'
+  ...
+# Subtest: unknown action blocked
+ok 31 - unknown action blocked
+  ---
+  duration_ms: 0.09931
+  type: 'test'
+  ...
+# Subtest: SQL error rendered with 400 for SIGNAL
+ok 32 - SQL error rendered with 400 for SIGNAL
+  ---
+  duration_ms: 0.247644
+  type: 'test'
+  ...
+# Subtest: unexpected database error status 500
+ok 33 - unexpected database error status 500
+  ---
+  duration_ms: 0.236036
+  type: 'test'
+  ...
+# Subtest: exact numeric formatting
+ok 34 - exact numeric formatting
+  ---
+  duration_ms: 0.190037
+  type: 'test'
+  ...
+# Subtest: repository revenue uses parameterized stored function
+ok 35 - repository revenue uses parameterized stored function
+  ---
+  duration_ms: 0.243768
+  type: 'test'
+  ...
+# Subtest: repository restock uses read-only transaction, stored function and variant detail
+ok 36 - repository restock uses read-only transaction, stored function and variant detail
+  ---
+  duration_ms: 0.482468
+  type: 'test'
+  ...
+# Subtest: repository denies ownership and releases connection
+ok 37 - repository denies ownership and releases connection
+  ---
+  duration_ms: 0.108854
+  type: 'test'
+  ...
+# Subtest: repository releases connection even on error
+ok 38 - repository releases connection even on error
+  ---
+  duration_ms: 0.240734
+  type: 'test'
+  ...
+# Subtest: EJS renders seller revenue result and date controls
+ok 39 - EJS renders seller revenue result and date controls
+  ---
+  duration_ms: 4.078689
+  type: 'test'
+  ...
+# Subtest: EJS renders restock breakdown and escapes names
+ok 40 - EJS renders restock breakdown and escapes names
+  ---
+  duration_ms: 2.45649
+  type: 'test'
+  ...
+# Subtest: EJS renders admin shop selector
+ok 41 - EJS renders admin shop selector
+  ---
+  duration_ms: 2.000892
+  type: 'test'
+  ...
+# Subtest: EJS renders input validation error
+ok 42 - EJS renders input validation error
+  ---
+  duration_ms: 1.059179
+  type: 'test'
+  ...
+# Subtest: EJS renders no-variant warning and zero
+ok 43 - EJS renders no-variant warning and zero
+  ---
+  duration_ms: 1.012299
+  type: 'test'
+  ...
+1..43
+# tests 43
+# suites 0
+# pass 43
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 143.473044

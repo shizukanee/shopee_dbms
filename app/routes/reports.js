@@ -5,6 +5,7 @@ import {
   inventoryStats
 } from '../productRepository.js';
 import { databaseError, optionalInt, optionalStatus, queryMessage } from '../helpers.js';
+import { SORT_OPTIONS, readSort, sortProducts } from '../sorting.js';
 
 /**
  * Màn hình tìm kiếm / thống kê dùng chung cho kênh người bán và quản trị.
@@ -19,6 +20,7 @@ export async function renderSearch(req, res, { scope, basePath, forcedShopId = n
     categoryId: optionalInt(req.query.categoryId),
     status: optionalStatus(req.query.status)
   };
+  const sort = readSort(scope, req.query.sort);
   const [shops, categories] = await Promise.all([
     forcedShopId ? [] : listShops(),
     listLeafCategories()
@@ -30,7 +32,7 @@ export async function renderSearch(req, res, { scope, basePath, forcedShopId = n
     error = 'Bộ lọc không hợp lệ.';
   } else {
     try {
-      rows = await searchProducts(filters);
+      rows = sortProducts(await searchProducts(filters), sort);
     } catch (e) {
       error = databaseError(e);
     }
@@ -42,6 +44,8 @@ export async function renderSearch(req, res, { scope, basePath, forcedShopId = n
     title,
     subtitle,
     filters,
+    sort,
+    sortOptions: SORT_OPTIONS[scope],
     rows,
     shops,
     categories,

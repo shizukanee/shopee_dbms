@@ -1,4 +1,7 @@
 import { Router } from 'express';
+import pool from '../db.js';
+import { createTv5Repository } from '../tv5Repository.js';
+import { createTv5Handler } from './tv5.js';
 import { findProduct, updateProduct } from '../productRepository.js';
 import { listSellers, setSellerVerification } from '../accountRepository.js';
 import { databaseError, parseId, queryMessage, withMessage } from '../helpers.js';
@@ -83,5 +86,8 @@ for (const [action, status, verb] of [
     }
   });
 }
+
+// TV5 - câu 2.4 và 3.3
+router.get('/ke-hoach', createTv5Handler(createTv5Repository(pool), 'admin'));
 
 export default router;

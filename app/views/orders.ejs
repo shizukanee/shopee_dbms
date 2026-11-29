@@ -1,0 +1,109 @@
+<% const isBuyer = scope === 'buyer'; %>
+<%- include('partials/header', { pageTitle: isBuyer ? 'Đơn mua' : 'Đơn hàng' }) %>
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1><%= isBuyer ? 'Đơn mua của tôi' : 'Đơn hàng của cửa hàng' %></h1>
+        <p><%= isBuyer
+              ? 'Theo dõi, hủy đơn chưa giao, xác nhận đã nhận hàng.'
+              : 'Xác nhận → bàn giao vận chuyển → xác nhận đã giao. Đơn chỉ được hủy trước khi giao vận chuyển.' %></p>
+      </div>
+    </div>
+
+    <%- include('partials/alerts') %>
+
+    <nav class="tabs">
+      <% const total = Object.values(counts).reduce((a, b) => a + b, 0); %>
+      <a href="<%= basePath %>" class="<%= !status ? 'active' : '' %>">Tất cả <span><%= total %></span></a>
+      <% ORDER_STATUSES.forEach((s) => { %>
+        <% if (s === 'PREPARING' && !counts[s]) return; %>
+        <a href="<%= basePath %>?status=<%= s %>" class="<%= status === s ? 'active' : '' %>">
+          <%= orderStatusLabel[s] %> <span><%= counts[s] || 0 %></span>
+        </a>
+      <% }) %>
+    </nav>
+
+    <% if (orders.length === 0) { %>
+      <section class="card empty-card">
+        <p>Chưa có đơn hàng nào<%= status ? ' ở trạng thái này' : '' %>.</p>
+        <% if (isBuyer) { %><a class="btn primary" href="/buyer">Đi mua sắm</a><% } %>
+      </section>
+    <% } %>
+
+    <% orders.forEach((o) => { %>
+      <section class="card order-card">
+        <div class="order-head">
+          <div>
+            <strong class="mono">#<%= o.OrderID %></strong>
+            <span class="muted">· <%= formatDateTime(o.OrderDate) %> ·</span>
+            <strong><%= isBuyer ? '🏪 ' + o.ShopName : '👤 ' + o.BuyerName %></strong>
+          </div>
+          <span class="badge order-<%= o.OrderStatus %>"><%= orderStatusLabel[o.OrderStatus] %></span>
+        </div>
+
+        <table class="plain-table">
+          <tbody>
+            <% o.items.forEach((i) => { %>
+              <tr>
+                <td>
+                  <div class="product-name"><%= i.ProductName %></div>
+                  <div class="product-desc"><%= [i.Color, i.Size].filter(Boolean).join(' · ') || 'Mặc định' %></div>
+                </td>
+                <td class="num muted"><%= formatVnd(i.UnitPrice) %> × <%= i.Quantity %></td>
+                <td class="num"><%= formatVnd(Number(i.UnitPrice) * i.Quantity) %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+
+        <div class="order-foot">
+          <div class="order-meta">
+            <div>📍 <%= o.RecipientName %> · <%= o.Phone %> — <%= o.DetailAddress %>, <%= o.Ward %>, <%= o.Province %></div>
+            <% if (o.PayMethod) { %>
+              <div>💳 <%= paymentMethodLabel[o.PayMethod] %> ·
+                <span class="badge pay-<%= o.PayStatus %>"><%= paymentStatusLabel[o.PayStatus] %></span></div>
+            <% } %>
+            <% if (o.TrackingNumber) { %>
+              <div>🚚 <%= o.Carrier %> · <span class="mono"><%= o.TrackingNumber %></span> ·
+                <%= o.ActualDate ? 'Đã giao ' + formatDateTime(o.ActualDate) : 'Dự kiến ' + formatDateTime(o.EstimatedDate) %></div>
+            <% } %>
+            <% if (o.Note) { %><div>📝 <%= o.Note %></div><% } %>
+          </div>
+          <dl class="summary compact">
+            <dt>Phí vận chuyển</dt><dd><%= formatVnd(o.ShippingFeeAtOrder) %></dd>
+            <% if (Number(o.AppliedDiscountAmount)) { %>
+              <dt>Giảm giá<%= o.VoucherCode ? ' (' + o.VoucherCode + ')' : '' %></dt>
+              <dd class="discount">−<%= formatVnd(o.AppliedDiscountAmount) %></dd>
+            <% } %>
+            <dt class="total">Tổng tiền</dt><dd class="total"><%= formatVnd(o.TotalAmount) %></dd>
+          </dl>
+        </div>
+
+        <% const act = (path, label, cls, confirm) => ({ path, label, cls, confirm }); %>
+        <% const actions = []; %>
+        <% if (isBuyer) {
+             if (['PENDING', 'CONFIRMED', 'PREPARING'].includes(o.OrderStatus))
+               actions.push(act('huy', 'Hủy đơn', 'danger-ghost', 'Hủy đơn #' + o.OrderID + '? Hàng sẽ được hoàn về kho' + (o.PayStatus === 'SUCCESS' ? ' và tiền được hoàn lại.' : '.')));
+             if (o.OrderStatus === 'DELIVERED')
+               actions.push(act('da-nhan', 'Đã nhận hàng', 'primary', null));
+           } else {
+             if (o.OrderStatus === 'PENDING') actions.push(act('xac-nhan', 'Xác nhận đơn', 'primary', null));
+             if (['CONFIRMED', 'PREPARING'].includes(o.OrderStatus)) actions.push(act('giao-hang', 'Giao cho vận chuyển', 'primary', null));
+             if (o.OrderStatus === 'SHIPPING') actions.push(act('da-giao', 'Đã giao thành công', 'primary', null));
+             if (['PENDING', 'CONFIRMED', 'PREPARING'].includes(o.OrderStatus))
+               actions.push(act('huy', 'Hủy đơn', 'danger-ghost', 'Hủy đơn #' + o.OrderID + ' của khách?'));
+           } %>
+        <% if (actions.length) { %>
+          <div class="order-actions">
+            <% actions.forEach((a) => { %>
+              <form method="post" action="<%= basePath %>/<%= o.OrderID %>/<%= a.path %>"
+                    <% if (a.confirm) { %>data-confirm="<%= a.confirm %>"<% } %>>
+                <input type="hidden" name="back" value="<%= currentUrl %>">
+                <button type="submit" class="btn small <%= a.cls %>"><%= a.label %></button>
+              </form>
+            <% }) %>
+          </div>
+        <% } %>
+      </section>
+    <% }) %>
+<%- include('partials/footer') %>
