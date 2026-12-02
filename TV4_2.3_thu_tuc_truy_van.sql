@@ -3,13 +3,13 @@
 -- Các thủ tục chỉ SELECT dữ liệu phục vụ màn hình danh sách/báo cáo.
 USE shopee_db;
 
-DROP PROCEDURE IF EXISTS sp_tv4_tim_kiem_san_pham;
-DROP PROCEDURE IF EXISTS sp_tv4_thong_ke_ton_kho;
+DROP PROCEDURE IF EXISTS sp_tim_kiem_san_pham;
+DROP PROCEDURE IF EXISTS sp_thong_ke_ton_kho;
 
 DELIMITER $$
 
 -- Query 1: danh sách sản phẩm theo bộ lọc, liên kết PRODUCT/SHOP/CATEGORY.
-CREATE PROCEDURE sp_tv4_tim_kiem_san_pham(
+CREATE PROCEDURE sp_tim_kiem_san_pham(
     IN p_keyword        VARCHAR(200),
     IN p_shop_id        INT,
     IN p_category_id    INT,
@@ -52,7 +52,7 @@ BEGIN
 END$$
 
 -- Query 2: thống kê số sản phẩm, phân loại, tồn kho và giá theo cửa hàng/danh mục.
-CREATE PROCEDURE sp_tv4_thong_ke_ton_kho(
+CREATE PROCEDURE sp_thong_ke_ton_kho(
     IN p_shop_id            INT,
     IN p_product_status     VARCHAR(20),
     IN p_min_product_count  INT,

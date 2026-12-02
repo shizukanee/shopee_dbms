@@ -2,7 +2,7 @@ import { PRODUCT_STATUSES } from './helpers.js';
 
 /**
  * Sắp xếp danh sách sản phẩm theo lựa chọn của người dùng (?sort=...).
- * Chạy trên kết quả đã lấy từ CSDL (thủ tục sp_tv4_tim_kiem_san_pham hoặc
+ * Chạy trên kết quả đã lấy từ CSDL (thủ tục sp_tim_kiem_san_pham hoặc
  * listProducts), nên không phải sửa thủ tục. Giá trị rỗng = giữ thứ tự gốc.
  */
 export const SORT_OPTIONS = {

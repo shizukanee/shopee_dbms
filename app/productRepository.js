@@ -136,7 +136,7 @@ export async function updateProduct(productId, value) {
 // ---------------------------------------------------------------------
 export async function searchProducts({ keyword, shopId, categoryId, status }) {
   const [results] = await pool.query(
-    'CALL sp_tv4_tim_kiem_san_pham(?, ?, ?, ?)',
+    'CALL sp_tim_kiem_san_pham(?, ?, ?, ?)',
     [keyword || null, shopId || null, categoryId || null, status || null]
   );
   return results[0];
@@ -144,7 +144,7 @@ export async function searchProducts({ keyword, shopId, categoryId, status }) {
 
 export async function inventoryStats({ shopId, status, minProducts, minStock }) {
   const [results] = await pool.query(
-    'CALL sp_tv4_thong_ke_ton_kho(?, ?, ?, ?)',
+    'CALL sp_thong_ke_ton_kho(?, ?, ?, ?)',
     [shopId || null, status || null, minProducts ?? null, minStock ?? null]
   );
   return results[0];

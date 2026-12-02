@@ -8,11 +8,11 @@
 
 ## 1. Logic SQL
 
-### `fn_tv5_doanh_thu_shop(shop_id, tu_ngay, den_ngay)`
+### `fn_doanh_thu_shop(shop_id, tu_ngay, den_ngay)`
 
 Doanh thu hàng hóa sau voucher = tổng của từng đơn COMPLETED trong khoảng ngày đặt hàng (cả hai đầu mút): `SUM(Quantity * UnitPrice) - AppliedDiscountAmount`. Cursor đọc **một hàng cho một đơn**, không trừ voucher nhiều lần; `UnitPrice` là giá lịch sử. Không cộng phí giao hàng, không tính đơn PENDING, SHIPPING, CANCELLED hoặc các trạng thái chưa COMPLETED. Không join PAYMENT nên không nhân đôi khi có nhiều lần thanh toán. Dùng `DECIMAL(38,2)` và trả 0 khi không có đơn phù hợp. Đây là quy ước doanh thu của bài tập, không phải lợi nhuận, doanh thu theo thời điểm hoàn tất hay tiền thực nhận; schema không có cột ngày hoàn tất riêng. Voucher được trừ toàn bộ theo giá trị lưu trong ORDER, kể cả voucher freeship; không có logic phân bổ tài trợ voucher.
 
-### `fn_tv5_so_luong_can_nhap(product_id, muc_ton_muc_tieu)`
+### `fn_so_luong_can_nhap(product_id, muc_ton_muc_tieu)`
 
 `SUM(MAX(0, mức tồn mục tiêu - tồn hiện tại của mỗi phân loại))`. Cursor duyệt từng phân loại, IF chỉ cộng lượng thiếu; không bù chéo giữa các size/màu. Mục tiêu nguyên không âm, áp dụng cho **mỗi phân loại**. Hàm trả BIGINT. Sản phẩm tồn tại nhưng chưa có phân loại trả 0 kèm cảnh báo trên UI; đây không phải xác nhận đủ hàng. Số lượng là đề xuất tĩnh, không dự báo nhu cầu và không ghi vào kho. UI có thể tính cho cả sản phẩm không ACTIVE, vì đây là công cụ phân tích; cần kiểm tra trạng thái trước khi nhập thực tế.
 

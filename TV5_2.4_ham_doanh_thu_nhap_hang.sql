@@ -1,12 +1,13 @@
 -- BTL2 - TV5 - Cau 2.4: hai stored function doc du lieu, khong sua CSDL.
+SET NAMES utf8mb4;
 USE shopee_db;
-DROP FUNCTION IF EXISTS fn_tv5_doanh_thu_shop;
-DROP FUNCTION IF EXISTS fn_tv5_so_luong_can_nhap;
+DROP FUNCTION IF EXISTS fn_doanh_thu_shop;
+DROP FUNCTION IF EXISTS fn_so_luong_can_nhap;
 DELIMITER $$
 
 -- Doanh thu hang hoa sau voucher, khong gom phi van chuyen.
 -- Loc theo ngay DAT hang (OrderDate), chi don hien co trang thai COMPLETED.
-CREATE FUNCTION fn_tv5_doanh_thu_shop(
+CREATE FUNCTION fn_doanh_thu_shop(
     p_shop_id INT, p_tu_ngay DATE, p_den_ngay DATE
 ) RETURNS DECIMAL(38,2)
 NOT DETERMINISTIC
@@ -28,18 +29,18 @@ BEGIN
     DECLARE CONTINUE HANDLER FOR NOT FOUND SET v_done = TRUE;
 
     IF p_shop_id IS NULL OR p_shop_id <= 0 THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Ma cua hang phai la so nguyen duong.';
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Mã cửa hàng phải là số nguyên dương.';
     END IF;
     IF NOT EXISTS (SELECT 1 FROM SHOP WHERE ShopID = p_shop_id) THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Cua hang khong ton tai.';
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Cửa hàng không tồn tại.';
     END IF;
     IF p_tu_ngay IS NULL OR p_den_ngay IS NULL OR YEAR(p_tu_ngay) < 1000
        OR YEAR(p_den_ngay) < 1000 OR MONTH(p_tu_ngay) = 0 OR MONTH(p_den_ngay) = 0
        OR DAY(p_tu_ngay) = 0 OR DAY(p_den_ngay) = 0 THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Phai cung cap hai ngay hop le.';
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Phải cung cấp đủ hai ngày hợp lệ.';
     END IF;
     IF p_tu_ngay > p_den_ngay THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Tu ngay khong duoc sau den ngay.';
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Từ ngày không được sau đến ngày.';
     END IF;
 
     OPEN cur_orders;
@@ -53,7 +54,7 @@ BEGIN
 END$$
 
 -- Muc ton muc tieu ap dung CHO TUNG phan loai, khong phai tong san pham.
-CREATE FUNCTION fn_tv5_so_luong_can_nhap(
+CREATE FUNCTION fn_so_luong_can_nhap(
     p_product_id INT, p_muc_ton_muc_tieu INT
 ) RETURNS BIGINT
 NOT DETERMINISTIC
@@ -68,13 +69,13 @@ BEGIN
     DECLARE CONTINUE HANDLER FOR NOT FOUND SET v_done = TRUE;
 
     IF p_product_id IS NULL OR p_product_id <= 0 THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Ma san pham phai la so nguyen duong.';
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Mã sản phẩm phải là số nguyên dương.';
     END IF;
     IF NOT EXISTS (SELECT 1 FROM PRODUCT WHERE ProductID = p_product_id) THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'San pham khong ton tai.';
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Sản phẩm không tồn tại.';
     END IF;
     IF p_muc_ton_muc_tieu IS NULL OR p_muc_ton_muc_tieu < 0 THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Muc ton muc tieu phai la so nguyen khong am.';
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Mức tồn mục tiêu phải là số nguyên không âm.';
     END IF;
 
     OPEN cur_variants;

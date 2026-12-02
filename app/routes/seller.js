@@ -244,7 +244,7 @@ router.get('/tim-kiem', (req, res) =>
     basePath: '/seller/tim-kiem',
     forcedShopId: res.locals.shop.ShopID,
     title: 'Tìm kiếm sản phẩm của cửa hàng',
-    subtitle: 'Gọi thủ tục sp_tv4_tim_kiem_san_pham với cửa hàng của bạn.'
+    subtitle: 'Gọi thủ tục sp_tim_kiem_san_pham với cửa hàng của bạn.'
   })
 );
 
@@ -254,7 +254,7 @@ router.get('/thong-ke', (req, res) =>
     basePath: '/seller/thong-ke',
     forcedShopId: res.locals.shop.ShopID,
     title: 'Thống kê tồn kho theo danh mục',
-    subtitle: 'Gọi thủ tục sp_tv4_thong_ke_ton_kho với cửa hàng của bạn.'
+    subtitle: 'Gọi thủ tục sp_thong_ke_ton_kho với cửa hàng của bạn.'
   })
 );
 

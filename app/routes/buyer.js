@@ -25,7 +25,7 @@ import { SORT_OPTIONS, readSort, sortProducts } from '../sorting.js';
 
 /**
  * KÊNH NGƯỜI MUA
- * - Tìm sản phẩm: sp_tv4_tim_kiem_san_pham (TV4 · 2.3)
+ * - Tìm sản phẩm: sp_tim_kiem_san_pham (TV4 · 2.3)
  * - Xem sản phẩm, giỏ hàng, địa chỉ, đặt hàng, theo dõi / hủy / nhận đơn.
  *   Giá, tồn kho, voucher, tổng tiền do trigger TV1/TV2 xử lý.
  */

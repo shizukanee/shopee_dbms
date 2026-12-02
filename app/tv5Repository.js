@@ -11,7 +11,7 @@ export function createTv5Repository(pool) {
       return rows;
     },
     async revenue(shopId, from, to) {
-      const [rows] = await pool.execute('SELECT fn_tv5_doanh_thu_shop(?, ?, ?) AS Revenue', [shopId, from, to]);
+      const [rows] = await pool.execute('SELECT fn_doanh_thu_shop(?, ?, ?) AS Revenue', [shopId, from, to]);
       return String(rows[0].Revenue);
     },
     async restock(shopId, productId, target) {
@@ -22,7 +22,7 @@ export function createTv5Repository(pool) {
         // Kiểm tra quyền ngay trong snapshot của lần tính; không tin ProductID từ URL.
         const [products] = await conn.execute('SELECT ProductID FROM PRODUCT WHERE ProductID = ? AND ShopID = ?', [productId, shopId]);
         if (!products.length) return null;
-        const [totals] = await conn.execute('SELECT CAST(fn_tv5_so_luong_can_nhap(?, ?) AS CHAR) AS RequiredQuantity', [productId, target]);
+        const [totals] = await conn.execute('SELECT CAST(fn_so_luong_can_nhap(?, ?) AS CHAR) AS RequiredQuantity', [productId, target]);
         const [variants] = await conn.execute(`SELECT VariantID, Color, Size, StockQuantity,
           GREATEST(0, CAST(? AS SIGNED) - StockQuantity) AS RequiredQuantity
           FROM PRODUCT_VARIANT WHERE ProductID = ? ORDER BY VariantID`, [target, productId]);

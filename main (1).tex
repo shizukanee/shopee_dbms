@@ -1,0 +1,2227 @@
+\documentclass[a4paper]{article}
+\usepackage{fix-cm}
+\usepackage[fontsize=13pt]{scrextend}
+\usepackage{vntex}
+\usepackage{ragged2e}
+\usepackage{indentfirst}
+\usepackage[dvipsnames]{xcolor}
+%\usepackage[english,vietnam]{babel}
+%\usepackage[utf8]{inputenc}
+%\usepackage[utf8]{inputenc}
+%\usepackage[francais]{babel}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[top=1in]{geometry} %bai4
+\usepackage[utf8]{inputenc}
+\usepackage[english,vietnamese]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\setlength{\parindent}{1.25cm} % Thụt đầu dòng mỗi đoạn
+\setlength{\parskip}{0.5em}   % Khoảng cách giữa các đoạn
+
+\usepackage{a4wide,amssymb,epsfig,latexsym,array,hhline,fancyhdr}
+\usepackage[normalem]{ulem}
+%\usepackage{soul}
+\usepackage{caption}
+\usepackage{float}
+\renewcommand{\figurename}{Hình}
+\numberwithin{figure}{section}
+\usepackage{wasysym}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[makeroom]{cancel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{multicol,longtable,amscd}
+\usepackage{diagbox}%Make diagonal lines in tables
+\usepackage{booktabs}
+\usepackage{alltt}
+\usepackage[framemethod=tikz]{mdframed}% For highlighting paragraph backgrounds
+\usepackage{caption,subcaption}
+\usepackage{listings}
+\usepackage{color}
+\usepackage{lastpage}
+\usepackage[lined,boxed,commentsnumbered]{algorithm2e}
+\usepackage{color}
+\usepackage{graphicx}							% Standard graphics package
+\usepackage{array}
+\usepackage{tabularx, caption}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{rotating}
+\usepackage{pdfpages}
+\usepackage{pdflscape}
+\usepackage{graphics}
+\usepackage{geometry}
+\usepackage{setspace}
+\setstretch{1.15}
+\usepackage{epsfig}
+\usepackage{tikz}
+\usetikzlibrary{arrows,snakes,backgrounds}
+\usepackage[unicode]{hyperref}
+\hypersetup{urlcolor=blue,linkcolor=black,citecolor=black,colorlinks=true} 
+%\usepackage{pstcol} % PSTricks with the standard color package
+
+\usepackage[normalem]{ulem}
+
+\newtheorem{theorem}{{\bf Định lý}}
+
+\newtheorem{property}{{\bf Tính chất}}
+\newtheorem{proposition}{{\bf Mệnh đề}}
+\newtheorem{corollary}[proposition]{{\bf Hệ quả}}
+\newtheorem{lemma}[proposition]{{\bf Bổ đề}}
+\theoremstyle{definition}
+\newtheorem{exer}{Bài toán}
+
+\def\thesislayout{	% A4: 210 × 297
+	\geometry{
+		a4paper,
+		total={160mm,240mm},  % fix over page
+		left=30mm,
+		top=30mm,
+	}
+}
+\thesislayout
+%\usepackage{fancyhdr}
+\setlength{\headheight}{40pt}
+\pagestyle{fancy}
+\fancyhead{} % clear all header fields
+\fancyhead[L]{
+ \begin{tabular}{rl}
+    \begin{picture}(25,15)(0,0)
+    \put(0,-8){\includegraphics[width=12mm, height=12mm]{hcmut.png}}
+    %\put(0,-8){\epsfig{width=10mm,figure=hcmut.eps}}
+   \end{picture}&
+	%\includegraphics[width=8mm, height=8mm]{hcmut.png} & %
+	\begin{tabular}{l}
+		\textbf{\bf \ttfamily Trường Đại Học Bách Khoa - ĐHQG TP.HCM}\\
+		\textbf{\bf \ttfamily Khoa Khoa học và Kĩ thuật máy tính}
+        \end{tabular} 	
+ \end{tabular}
+}
+
+\fancyhead[R]{
+	\begin{tabular}{l}
+		\tiny \bf \\
+		\tiny \bf 
+	\end{tabular}  }
+\fancyfoot{} % clear all footer fields
+\fancyfoot[L]{\scriptsize \ttfamily Báo cáo BTL2 -- Hệ Cơ sở dữ liệu \\ Niên khóa 2026 -- 2027}
+\fancyfoot[R]{\scriptsize \ttfamily Trang {\thepage}/\pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0.3pt}
+%%%
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{3}
+\makeatletter
+\newcounter {subsubsubsection}[subsubsection]
+\renewcommand\thesubsubsubsection{\thesubsubsection .\@alph\c@subsubsubsection}
+\newcommand\subsubsubsection{\@startsection{subsubsubsection}{4}{\z@}%
+                                     {-3.25ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\newcommand*\l@subsubsubsection{\@dottedtocline{3}{10.0em}{4.1em}}
+\newcommand*{\subsubsubsectionmark}[1]{}
+\makeatother
+\everymath{\color{black}}%make in-line maths symbols blue to read/check easily
+\sloppy
+\captionsetup[figure]{labelfont={small,bf},textfont={small,it},belowskip=-1pt,aboveskip=-9pt}
+%space remove between caption, figure, and text
+\captionsetup[table]{labelfont={small,bf},textfont={small,it},belowskip=-1pt,aboveskip=7pt}
+%space remove between caption, table, and text
+%\floatplacement{figure}{H}%forced here float placement automatically for figures
+%\floatplacement{table}{H}%forced here float placement automatically for table
+%the following settings (11 lines) are to remove white space before or after the figures and tables
+%\setcounter{topnumber}{2}
+%\setcounter{bottomnumber}{2}
+%\setcounter{totalnumber}{4}
+%\renewcommand{\topfraction}{0.85}
+%\renewcommand{\bottomfraction}{0.85}
+%\renewcommand{\textfraction}{0.15}
+%\renewcommand{\floatpagefraction}{0.8}
+%\renewcommand{\textfraction}{0.1}
+\setlength{\floatsep}{5pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{5pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+
+\thesislayout
+\lstset{
+language=C++,
+    aboveskip=6mm,
+    belowskip=4mm,
+    backgroundcolor=\color{white},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{blue},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2,
+    frame=tb,
+    framesep=8pt,
+    rulecolor=\color{black},
+}
+\usepackage{listings}
+\usepackage{xcolor}
+
+%New colors defined below
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+%Code listing style named "mystyle"
+\lstdefinestyle{mystyle}{
+  backgroundcolor=\color{backcolour}, commentstyle=\color{codegreen},
+  keywordstyle=\color{magenta},
+  numberstyle=\tiny\color{codegray},
+  stringstyle=\color{codepurple},
+  basicstyle=\ttfamily\footnotesize,
+  breakatwhitespace=false,         
+  breaklines=true,                 
+  captionpos=b,                    
+  keepspaces=true,                 
+  numbers=left,                    
+  numbersep=5pt,                  
+  showspaces=false,                
+  showstringspaces=false,
+  showtabs=false,                  
+  tabsize=2
+}
+%"mystyle" code listing set
+\lstset{style=mystyle}
+\lstset{language=SQL, basicstyle=\ttfamily\scriptsize, keywordstyle=\color{blue}\bfseries, morekeywords={DELIMITER,SIGNAL,SQLSTATE,TRIGGER,PROCEDURE,FUNCTION,RETURNS,DECLARE,CURSOR,FETCH,LOOP,LEAVE,ITERATE,ELSEIF,IF,THEN,CALL,ENGINE,AUTO_INCREMENT,REGEXP,GENERATED,VIRTUAL,INVISIBLE,EACH,BEFORE,AFTER,DETERMINISTIC,READS,HANDLER,CONTINUE,FOUND,EXISTS,TRANSACTION,ROLLBACK,COMMIT,START,ELSE,END,BEGIN,RETURN,WHILE,DO,REPEAT,UNTIL,OUT,INOUT}, frame=single, backgroundcolor=\color{backcolour}}
+\lstset{
+        literate=%
+% Vần a
+	{á}{{\'a}}1
+	{à}{{\`a}}1
+	{ạ}{{\d a}}1
+	{ả}{{\h a}}1
+	{ã}{{\~ a}}1
+	%
+	{Á}{{\'A}}1
+	{À}{{\`A}}1
+	{Ạ}{{\d A}}1
+	{Ả}{{\h A}}1
+	{Ã}{{\~ A}}1
+%
+% Vần ă
+	{ă}{{\u a}}1
+	{ắ}{{\'\abreve }}1
+	{ằ}{{\`\abreve }}1
+	{ặ}{{\d \abreve }}1
+	{ẳ}{{\h \abreve }}1
+	{ẵ}{{\~\abreve }}1
+	%
+	{Ă}{{\u A}}1
+	{Ắ}{{\'\ABREVE }}1
+	{Ằ}{{\`\ABREVE }}1
+	{Ặ}{{\d \ABREVE }}1
+	{Ẳ}{{\h \ABREVE }}1
+	{Ẵ}{{\~\ABREVE }}1
+%
+% Vần â
+	{â}{{\^ a}}1
+	{ấ}{{\'\acircumflex }}1
+	{ầ}{{\`\acircumflex }}1
+	{ậ}{{\d \acircumflex }}1
+	{ẩ}{{\h \acircumflex }}1
+	{ẫ}{{\~\acircumflex }}1
+	 %
+	{Â}{{\^ A}}1
+	{Ấ}{{\'\ACIRCUMFLEX }}1
+	{Ầ}{{\`\ACIRCUMFLEX }}1
+	{Ậ}{{\d \ACIRCUMFLEX }}1
+	{Ẩ}{{\h \ACIRCUMFLEX }}1
+	{Ẫ}{{\~\ACIRCUMFLEX }}1
+%
+% Vần đ
+	{đ}{{\dj }}1
+	{Đ}{{\DJ }}1
+%
+% Vần e
+	{é}{{\'e}}1
+	{è}{{\`e}}1
+	{ẹ}{{\d e}}1
+	{ẻ}{{\h e}}1
+	{ẽ}{{\~ e}}1
+	%
+	{É}{{\'E}}1
+	{È}{{\`E}}1
+	{Ẹ}{{\d E}}1
+	{Ẻ}{{\h E}}1
+	{Ẽ}{{\~ E}}1
+%
+% Vần ê
+	{ê}{{\^e}}1
+	{ế}{{\'\ecircumflex }}1
+	{ề}{{\`\ecircumflex }}1
+	{ệ}{{\d \ecircumflex }}1
+	{ể}{{\h \ecircumflex }}1
+	{ễ}{{\~\ecircumflex }}1
+	%
+	{Ê}{{\^E}}1
+	{Ế}{{\'\ECIRCUMFLEX }}1
+	{Ề}{{\`\ECIRCUMFLEX }}1
+	{Ệ}{{\d \ECIRCUMFLEX }}1
+	{Ể}{{\h \ECIRCUMFLEX }}1
+	{Ễ}{{\~\ECIRCUMFLEX }}1
+%
+% Vần i
+	{í}{{\'i}}1
+	{ì}{{\`\i }}1
+	{ị}{{\d i}}1
+	{ỉ}{{\h i}}1
+	{ĩ}{{\~\i }}1
+	%
+	{Í}{{\'I}}1
+	{Ì}{{\`I}}1
+	{Ị}{{\d I}}1
+	{Ỉ}{{\h I}}1
+	{Ĩ}{{\~I}}1
+%
+% Vần o
+	{ó}{{\'o}}1
+	{ò}{{\`o}}1
+	{ọ}{{\d o}}1
+	{ỏ}{{\h o}}1
+	{õ}{{\~o}}1
+	%
+	{Ó}{{\'O}}1
+	{Ò}{{\`O}}1
+	{Ọ}{{\d O}}1
+	{Ỏ}{{\h O}}1
+	{Õ}{{\~O}}1
+%
+% Vần ô
+	{ô}{{\^o}}1
+	{ố}{{\'\ocircumflex }}1
+	{ồ}{{\`\ocircumflex }}1
+	{ộ}{{\d \ocircumflex }}1
+	{ổ}{{\h \ocircumflex }}1
+	{ỗ}{{\~\ocircumflex }}1
+	%
+	{Ô}{{\^O}}1
+	{Ố}{{\'\OCIRCUMFLEX }}1
+	{Ồ}{{\`\OCIRCUMFLEX }}1
+	{Ộ}{{\d \OCIRCUMFLEX }}1
+	{Ổ}{{\h \OCIRCUMFLEX }}1
+	{Ỗ}{{\~\OCIRCUMFLEX }}1
+%
+% Vần ơ
+	{ơ}{{\ohorn }}1
+	{ớ}{{\'\ohorn }}1
+	{ờ}{{\`\ohorn }}1
+	{ợ}{{\d \ohorn }}1
+	{ở}{{\h \ohorn }}1
+	{ỡ}{{\~\ohorn }}1
+	%
+	{Ơ}{{\OHORN }}1
+	{Ớ}{{\'\OHORN }}1
+	{Ờ}{{\`\OHORN }}1
+	{Ợ}{{\d \OHORN }}1
+	{Ở}{{\h \OHORN }}1
+	{Ỡ}{{\~\OHORN }}1
+%
+% Vần u
+	{ú}{{\'u}}1
+	{ù}{{\`u}}1
+	{ụ}{{\d u}}1
+	{ủ}{{\h u}}1
+	{ũ}{{\~u}}1
+	%
+	{Ú}{{\'U}}1
+	{Ù}{{\`U}}1
+	{Ụ}{{\d U}}1
+	{Ủ}{{\h U}}1
+	{Ũ}{{\~U}}1
+%
+% Vần ư
+	{ư}{{\uhorn }}1
+	{ứ}{{\'\uhorn }}1
+	{ừ}{{\`\uhorn }}1
+	{ự}{{\d \uhorn }}1
+	{ử}{{\h \uhorn }}1
+	{ữ}{{\~\uhorn }}1
+	%
+	{Ư}{{\UHORN }}1
+	{Ứ}{{\'\UHORN }}1
+	{Ừ}{{\`\UHORN }}1
+	{Ự}{{\d \UHORN }}1
+	{Ử}{{\h \UHORN }}1
+	{Ữ}{{\~\UHORN }}1
+%
+% Vần y
+	{ý}{{\'y}}1
+	{ỳ}{{\`y}}1
+	{ỵ}{{\d y}}1
+	{ỷ}{{\h y}}1
+	{ỹ}{{\~y}}1
+	%
+	{Ý}{{\'Y}}1
+	{Ỳ}{{\`Y}}1
+	{Ỵ}{{\d Y}}1
+	{Ỷ}{{\h Y}}1
+	{Ỹ}{{\~Y}}1
+}
+\usepackage[utf8]{inputenc}
+\usepackage{tikz}
+\usepackage{graphicx}
+\input{name.sty}
+% ---------- Ảnh kết quả: tự hiện ảnh nếu file tồn tại, nếu chưa có thì hiện khung chờ ----------
+\newcommand{\shotbox}[3][0.95\textwidth]{%
+\begin{figure}[H]\centering
+\IfFileExists{#2}{\makebox[\textwidth][c]{\includegraphics[width=#1,height=0.72\textheight,keepaspectratio]{#2}}}%
+{\fbox{\parbox[c][2.6cm][c]{0.9\textwidth}{\centering\small\itshape Chèn ảnh chụp màn hình vào file:\\ \texttt{\detokenize{#2}}}}}
+\caption{#3}
+\end{figure}}
+\newcommand{\selectshot}[3][0.95\textwidth]{\shotbox[#1]{images/select/#2.png}{Kết quả \texttt{SELECT * FROM #3;}}}
+\newcommand{\resultshot}[3][0.95\textwidth]{\shotbox[#1]{images/ketqua/#2.png}{#3}}
+
+
+\begin{document}
+\makecover
+\newpage
+
+\thispagestyle{fancy}
+\begin{center}
+    {\Large\bfseries BẢNG PHÂN CÔNG CÔNG VIỆC}
+\end{center}
+\vspace{0.8cm}
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.5}
+\noindent\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.27\textwidth}|>{\centering\arraybackslash}p{0.13\textwidth}|X|}
+\hline
+\textbf{Tên} & \textbf{MSSV} & \textbf{Nhiệm vụ} \\\hline
+Phạm Minh Trung & 2413712 & 1.1: Tạo tất cả bảng, khóa chính, khóa ngoại, \texttt{CHECK} và trigger cho ràng buộc ngữ nghĩa từ BTL1 + 2.2.1: trigger ràng buộc nghiệp vụ \\\hline
+Nguyễn Phúc Thịnh & 2413323 & 1.2: Dữ liệu mẫu ($\geq 5$ dòng mỗi bảng, có ý nghĩa) + 2.2.2: trigger tính thuộc tính dẫn xuất + màn hình đăng nhập + ghép và trình bày báo cáo cuối \\\hline
+Nguyễn Hoàng Minh & 2412086 & 2.1: Ba thủ tục \texttt{INSERT}/\texttt{UPDATE}/\texttt{DELETE} có kiểm tra dữ liệu và thông báo lỗi cụ thể + dựng khung ứng dụng + kết nối CSDL + 3.1: màn hình thêm/xóa/sửa gọi các thủ tục 2.1 \\\hline
+Nguyễn Lê Phú Tài & 2413039 & 2.2.1: trigger ràng buộc nghiệp vụ + 2.3: Hai thủ tục truy vấn (ít nhất một thủ tục liên quan bảng 2.1) + 3.2: màn hình danh sách có tìm kiếm + sắp xếp + chọn dòng để sửa hoặc xóa \\\hline
+Phạm Minh Hiếu & 2411008 & 2.4: Hai hàm có \texttt{IF}/\texttt{LOOP}, con trỏ, kiểm tra tham số đầu vào + 3.3: màn hình minh họa hàm \\\hline
+\end{tabularx}
+\endgroup
+\vspace{0.4cm}
+
+
+
+\vspace{0.4cm}
+\noindent\textbf{Chủ đề:} Hệ thống quản lý sàn thương mại điện tử (mô phỏng Shopee) trên MySQL 8, gồm người dùng, người mua, người bán, cửa hàng, danh mục, sản phẩm, giỏ hàng, đơn hàng, thanh toán, vận chuyển, đánh giá, khiếu nại và voucher.
+\newpage
+\tableofcontents
+\newpage
+\justifying
+
+\section{Tạo bảng và dữ liệu mẫu}
+
+Cơ sở dữ liệu \texttt{shopee\_db} gồm 19 bảng theo lược đồ quan hệ của BTL1, chạy trên MySQL 8.0.16 trở lên. Ràng buộc khai báo được (khóa chính, khóa ngoại, \texttt{UNIQUE}, \texttt{CHECK}) nằm trong \texttt{CREATE TABLE}; ràng buộc ngữ nghĩa còn lại dùng trigger (file \texttt{TV1\_1.1\_create\_tables\_triggers.sql}).
+
+\subsection{Các câu lệnh tạo bảng và ràng buộc}
+
+\begin{lstlisting}
+SET NAMES utf8mb4;
+DROP DATABASE IF EXISTS shopee_db;
+CREATE DATABASE shopee_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE shopee_db;
+
+-- 1. USER (Người dùng)
+CREATE TABLE `USER` (
+    UserID          INT             NOT NULL AUTO_INCREMENT,
+    Email           VARCHAR(100)    NOT NULL,
+    Phone           VARCHAR(15)     NOT NULL,
+    LastName        VARCHAR(50)     NOT NULL,
+    MiddleName      VARCHAR(50)     NULL,
+    FirstName       VARCHAR(50)     NOT NULL,
+    PasswordHash    VARCHAR(255)    NOT NULL,
+    RegisterDate    DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    -- ACTIVE: hoạt động | WARNED: bị cảnh báo | RESTRICTED: bị hạn chế | LOCKED: bị khóa
+    AccountStatus   VARCHAR(20)     NOT NULL DEFAULT 'ACTIVE',
+    CONSTRAINT pk_user          PRIMARY KEY (UserID),
+    CONSTRAINT uq_user_email    UNIQUE (Email),
+    CONSTRAINT uq_user_phone    UNIQUE (Phone),
+    CONSTRAINT ck_user_email    CHECK (Email REGEXP '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$'),
+    CONSTRAINT ck_user_phone    CHECK (Phone REGEXP '^0[0-9]{9}$'),
+    CONSTRAINT ck_user_status   CHECK (AccountStatus IN ('ACTIVE','WARNED','RESTRICTED','LOCKED'))
+) ENGINE = InnoDB;
+
+-- 2. BUYER (Người mua) - lớp con của USER
+CREATE TABLE BUYER (
+    UserID          INT             NOT NULL,
+    -- BRONZE: Đồng | SILVER: Bạc | GOLD: Vàng | DIAMOND: Kim cương
+    MembershipTier  VARCHAR(20)     NOT NULL DEFAULT 'BRONZE',
+    RewardPoints    INT             NOT NULL DEFAULT 0,
+    CONSTRAINT pk_buyer         PRIMARY KEY (UserID),
+    CONSTRAINT fk_buyer_user    FOREIGN KEY (UserID) REFERENCES `USER`(UserID)
+                                ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT ck_buyer_tier    CHECK (MembershipTier IN ('BRONZE','SILVER','GOLD','DIAMOND')),
+    CONSTRAINT ck_buyer_points  CHECK (RewardPoints >= 0)
+) ENGINE = InnoDB;
+
+-- 3. SELLER (Người bán) - lớp con của USER
+CREATE TABLE SELLER (
+    UserID              INT         NOT NULL,
+    TaxCode             VARCHAR(14) NULL,           -- mã số thuế (nếu có)
+    VerifiedDate        DATE        NULL,
+    -- PENDING: chờ xác minh | VERIFIED: đã xác minh | REJECTED: bị từ chối
+    VerificationStatus  VARCHAR(20) NOT NULL DEFAULT 'PENDING',
+    CONSTRAINT pk_seller            PRIMARY KEY (UserID),
+    CONSTRAINT fk_seller_user       FOREIGN KEY (UserID) REFERENCES `USER`(UserID)
+                                    ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT uq_seller_taxcode    UNIQUE (TaxCode),
+    CONSTRAINT ck_seller_taxcode    CHECK (TaxCode IS NULL OR TaxCode REGEXP '^[0-9]{10}(-?[0-9]{3})?$'),
+    CONSTRAINT ck_seller_status     CHECK (VerificationStatus IN ('PENDING','VERIFIED','REJECTED')),
+    -- Đã xác minh thì bắt buộc có ngày xác minh
+    CONSTRAINT ck_seller_verified   CHECK (VerificationStatus <> 'VERIFIED' OR VerifiedDate IS NOT NULL)
+) ENGINE = InnoDB;
+
+-- 4. ADMIN (Quản trị viên) - lớp con của USER
+CREATE TABLE `ADMIN` (
+    UserID          INT             NOT NULL,
+    EmployeeID      VARCHAR(10)     NOT NULL,
+    HireDate        DATE            NOT NULL,
+    AdminLevel      TINYINT         NOT NULL DEFAULT 1,   -- 1: nhân viên, 2: quản lý, 3: cấp cao
+    CONSTRAINT pk_admin         PRIMARY KEY (UserID),
+    CONSTRAINT fk_admin_user    FOREIGN KEY (UserID) REFERENCES `USER`(UserID)
+                                ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT uq_admin_empid   UNIQUE (EmployeeID),
+    CONSTRAINT ck_admin_level   CHECK (AdminLevel BETWEEN 1 AND 3)
+) ENGINE = InnoDB;
+
+-- 5. SHOP (Cửa hàng)
+CREATE TABLE SHOP (
+    ShopID          INT             NOT NULL AUTO_INCREMENT,
+    SellerID        INT             NOT NULL,
+    ShopName        VARCHAR(100)    NOT NULL,
+    Description     TEXT            NULL,
+    Address         VARCHAR(255)    NOT NULL,
+    EstablishedDate DATE            NOT NULL DEFAULT (CURRENT_DATE),
+    -- ACTIVE: hoạt động | WARNED: cảnh báo | RESTRICTED: hạn chế | SUSPENDED: tạm khóa | CLOSED: đóng
+    ShopStatus      VARCHAR(20)     NOT NULL DEFAULT 'ACTIVE',
+    CONSTRAINT pk_shop          PRIMARY KEY (ShopID),
+    -- SellerID UNIQUE: mỗi người bán sở hữu tối đa 1 cửa hàng (quan hệ OWNS 1-1)
+    CONSTRAINT uq_shop_seller   UNIQUE (SellerID),
+    CONSTRAINT fk_shop_seller   FOREIGN KEY (SellerID) REFERENCES SELLER(UserID)
+                                ON DELETE RESTRICT ON UPDATE CASCADE,
+    CONSTRAINT ck_shop_name     CHECK (CHAR_LENGTH(TRIM(ShopName)) > 0),
+    CONSTRAINT ck_shop_status   CHECK (ShopStatus IN ('ACTIVE','WARNED','RESTRICTED','SUSPENDED','CLOSED'))
+) ENGINE = InnoDB;
+
+-- 6. ADDRESS (Địa chỉ nhận hàng)
+CREATE TABLE ADDRESS (
+    AddressID       INT             NOT NULL AUTO_INCREMENT,
+    BuyerID         INT             NOT NULL,
+    RecipientName   VARCHAR(100)    NOT NULL,
+    Phone           VARCHAR(15)     NOT NULL,
+    DetailAddress   VARCHAR(255)    NOT NULL,
+    Ward            VARCHAR(100)    NOT NULL,
+    Province        VARCHAR(100)    NOT NULL,
+    IsDefault       BOOLEAN         NOT NULL DEFAULT FALSE,
+    -- Cột sinh ẩn: = BuyerID nếu là địa chỉ mặc định, ngược lại NULL.
+    -- UNIQUE trên cột này => mỗi người mua có TỐI ĐA 1 địa chỉ mặc định
+    -- (UNIQUE cho phép nhiều NULL), không cần trigger.
+    DefaultOwnerID  INT GENERATED ALWAYS AS (IF(IsDefault, BuyerID, NULL)) VIRTUAL INVISIBLE,
+    CONSTRAINT pk_address           PRIMARY KEY (AddressID),
+    -- Khóa ứng viên (AddressID, BuyerID) để ORDER tham chiếu bằng khóa ngoại ghép
+    CONSTRAINT uq_address_buyer     UNIQUE (AddressID, BuyerID),
+    CONSTRAINT uq_address_default   UNIQUE (DefaultOwnerID),
+    CONSTRAINT fk_address_buyer     FOREIGN KEY (BuyerID) REFERENCES BUYER(UserID)
+                                    ON DELETE CASCADE,
+    CONSTRAINT ck_address_phone     CHECK (Phone REGEXP '^0[0-9]{9}$')
+) ENGINE = InnoDB;
+
+-- 7. CATEGORY (Danh mục sản phẩm) - quan hệ đệ quy SUBCATEGORY_OF
+CREATE TABLE CATEGORY (
+    CategoryID          INT             NOT NULL AUTO_INCREMENT,
+    CategoryName        VARCHAR(100)    NOT NULL,
+    Description         TEXT            NULL,
+    ParentCategoryID    INT             NULL,       -- NULL = danh mục gốc
+    CONSTRAINT pk_category          PRIMARY KEY (CategoryID),
+    CONSTRAINT uq_category_name     UNIQUE (CategoryName),
+    -- RESTRICT: không xóa danh mục còn danh mục con
+    CONSTRAINT fk_category_parent   FOREIGN KEY (ParentCategoryID) REFERENCES CATEGORY(CategoryID)
+                                    ON DELETE RESTRICT ON UPDATE CASCADE
+    -- "Không tự làm cha / không có chu trình" -> trigger trg_category_bi/bu
+    -- (MySQL không cho CHECK tham chiếu cột AUTO_INCREMENT)
+) ENGINE = InnoDB;
+
+-- 8. PRODUCT (Sản phẩm)
+CREATE TABLE PRODUCT (
+    ProductID       INT             NOT NULL AUTO_INCREMENT,
+    ShopID          INT             NOT NULL,
+    CategoryID      INT             NOT NULL,
+    ProductName     VARCHAR(200)    NOT NULL,
+    Description     TEXT            NULL,
+    PostedDate      DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    -- ACTIVE: đang bán | HIDDEN: tạm ẩn | INACTIVE: ngừng kinh doanh | BANNED: bị gỡ do vi phạm
+    ProductStatus   VARCHAR(20)     NOT NULL DEFAULT 'ACTIVE',
+    CONSTRAINT pk_product           PRIMARY KEY (ProductID),
+    CONSTRAINT fk_product_shop      FOREIGN KEY (ShopID) REFERENCES SHOP(ShopID)
+                                    ON DELETE RESTRICT ON UPDATE CASCADE,
+    -- RESTRICT: không xóa danh mục đang có sản phẩm
+    CONSTRAINT fk_product_category  FOREIGN KEY (CategoryID) REFERENCES CATEGORY(CategoryID)
+                                    ON DELETE RESTRICT ON UPDATE CASCADE,
+    CONSTRAINT ck_product_name      CHECK (CHAR_LENGTH(TRIM(ProductName)) > 0),
+    CONSTRAINT ck_product_status    CHECK (ProductStatus IN ('ACTIVE','HIDDEN','INACTIVE','BANNED'))
+) ENGINE = InnoDB;
+
+-- 9. PRODUCT_IMAGE (Thuộc tính đa trị Images)
+CREATE TABLE PRODUCT_IMAGE (
+    ProductID       INT             NOT NULL,
+    ImageURL        VARCHAR(500)    NOT NULL,
+    CONSTRAINT pk_product_image     PRIMARY KEY (ProductID, ImageURL),
+    CONSTRAINT fk_image_product     FOREIGN KEY (ProductID) REFERENCES PRODUCT(ProductID)
+                                    ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT ck_image_url         CHECK (ImageURL REGEXP '^https?://.+')
+) ENGINE = InnoDB;
+
+-- 10. PRODUCT_VARIANT (Phân loại sản phẩm - thực thể yếu)
+CREATE TABLE PRODUCT_VARIANT (
+    ProductID       INT             NOT NULL,
+    VariantID       INT             NOT NULL,       -- khóa bộ phận (1, 2, 3... trong từng sản phẩm)
+    Color           VARCHAR(50)     NULL,
+    Size            VARCHAR(30)     NULL,
+    Price           DECIMAL(15,2)   NOT NULL,
+    StockQuantity   INT             NOT NULL DEFAULT 0,
+    CONSTRAINT pk_variant           PRIMARY KEY (ProductID, VariantID),
+    CONSTRAINT fk_variant_product   FOREIGN KEY (ProductID) REFERENCES PRODUCT(ProductID)
+                                    ON DELETE CASCADE ON UPDATE CASCADE,
+    -- Trong cùng sản phẩm, không có 2 phân loại trùng hoàn toàn (Color, Size)
+    -- (dùng IFNULL để 2 giá trị NULL cũng bị coi là trùng)
+    CONSTRAINT uq_variant_attr      UNIQUE (ProductID, (IFNULL(Color, '')), (IFNULL(Size, ''))),
+    CONSTRAINT ck_variant_id        CHECK (VariantID > 0),
+    CONSTRAINT ck_variant_price     CHECK (Price > 0),
+    -- Tồn kho không âm; vì CHECK kiểm tra trên từng dòng tại thời điểm ghi
+    -- nên kể cả nhiều đơn hàng đồng thời cũng không thể làm tồn kho < 0
+    CONSTRAINT ck_variant_stock     CHECK (StockQuantity >= 0)
+) ENGINE = InnoDB;
+
+-- 11. CART (Giỏ hàng)
+CREATE TABLE CART (
+    CartID          INT             NOT NULL AUTO_INCREMENT,
+    BuyerID         INT             NOT NULL,
+    CONSTRAINT pk_cart          PRIMARY KEY (CartID),
+    CONSTRAINT uq_cart_buyer    UNIQUE (BuyerID),          -- mỗi người mua tối đa 1 giỏ hàng
+    CONSTRAINT fk_cart_buyer    FOREIGN KEY (BuyerID) REFERENCES BUYER(UserID)
+                                ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE = InnoDB;
+
+-- 12. CART_ITEM (Chi tiết giỏ hàng)
+CREATE TABLE CART_ITEM (
+    CartID          INT             NOT NULL,
+    ProductID       INT             NOT NULL,
+    VariantID       INT             NOT NULL,
+    Quantity        INT             NOT NULL,
+    -- PK đảm bảo mỗi phân loại chỉ xuất hiện 1 lần trong 1 giỏ hàng
+    CONSTRAINT pk_cart_item         PRIMARY KEY (CartID, ProductID, VariantID),
+    CONSTRAINT fk_cartitem_cart     FOREIGN KEY (CartID) REFERENCES CART(CartID)
+                                    ON DELETE CASCADE,
+    CONSTRAINT fk_cartitem_variant  FOREIGN KEY (ProductID, VariantID)
+                                    REFERENCES PRODUCT_VARIANT(ProductID, VariantID)
+                                    ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT ck_cartitem_qty      CHECK (Quantity > 0)
+) ENGINE = InnoDB;
+
+-- 17. VOUCHER (Mã giảm giá) - tạo trước ORDER vì ORDER tham chiếu
+CREATE TABLE VOUCHER (
+    VoucherID       INT             NOT NULL AUTO_INCREMENT,
+    Code            VARCHAR(30)     NOT NULL,
+    DiscountType    VARCHAR(10)     NOT NULL,       -- PERCENT: theo % | FIXED: số tiền cố định
+    DiscountValue   DECIMAL(15,2)   NOT NULL,
+    MinOrderValue   DECIMAL(15,2)   NOT NULL DEFAULT 0,
+    StartTime       DATETIME        NOT NULL,
+    EndTime         DATETIME        NOT NULL,
+    MaxUsage        INT             NOT NULL,
+    CONSTRAINT pk_voucher           PRIMARY KEY (VoucherID),
+    CONSTRAINT uq_voucher_code      UNIQUE (Code),
+    CONSTRAINT ck_voucher_type      CHECK (DiscountType IN ('PERCENT','FIXED')),
+    CONSTRAINT ck_voucher_value     CHECK (DiscountValue > 0),
+    CONSTRAINT ck_voucher_percent   CHECK (DiscountType <> 'PERCENT' OR DiscountValue <= 100),
+    CONSTRAINT ck_voucher_minorder  CHECK (MinOrderValue >= 0),
+    CONSTRAINT ck_voucher_period    CHECK (StartTime <= EndTime),
+    CONSTRAINT ck_voucher_maxusage  CHECK (MaxUsage >= 0)
+) ENGINE = InnoDB;
+
+-- 13. ORDER (Đơn hàng)
+CREATE TABLE `ORDER` (
+    OrderID                 INT             NOT NULL AUTO_INCREMENT,
+    BuyerID                 INT             NOT NULL,
+    ShopID                  INT             NOT NULL,
+    AddressID               INT             NOT NULL,
+    VoucherID               INT             NULL,
+    OrderDate               DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    -- PENDING: chờ xác nhận | CONFIRMED: đã xác nhận | PREPARING: đang chuẩn bị
+    -- SHIPPING: đang giao | DELIVERED: đã giao | COMPLETED: hoàn thành | CANCELLED: đã hủy
+    OrderStatus             VARCHAR(20)     NOT NULL DEFAULT 'PENDING',
+    Note                    VARCHAR(500)    NULL,
+    -- Bản sao địa chỉ giao hàng tại thời điểm đặt (trigger tự sao chép từ ADDRESS)
+    RecipientName           VARCHAR(100)    NOT NULL,
+    Phone                   VARCHAR(15)     NOT NULL,
+    DetailAddress           VARCHAR(255)    NOT NULL,
+    Ward                    VARCHAR(100)    NOT NULL,
+    Province                VARCHAR(100)    NOT NULL,
+    AppliedDiscountAmount   DECIMAL(15,2)   NOT NULL DEFAULT 0,
+    ShippingFeeAtOrder      DECIMAL(15,2)   NOT NULL DEFAULT 0,
+    -- Thuộc tính dẫn xuất: = SUM(Quantity*UnitPrice) + ShippingFeeAtOrder - AppliedDiscountAmount
+    -- trigger tính toán do TV2 viết (câu 2.2.2)
+    TotalAmount             DECIMAL(15,2)   NOT NULL DEFAULT 0,
+    CONSTRAINT pk_order             PRIMARY KEY (OrderID),
+    -- Khóa ứng viên để REVIEW, COMPLAINT kiểm tra "người mua là chủ đơn" bằng FK ghép
+    CONSTRAINT uq_order_buyer       UNIQUE (OrderID, BuyerID),
+    CONSTRAINT fk_order_buyer       FOREIGN KEY (BuyerID) REFERENCES BUYER(UserID)
+                                    ON DELETE RESTRICT ON UPDATE CASCADE,
+    CONSTRAINT fk_order_shop        FOREIGN KEY (ShopID) REFERENCES SHOP(ShopID)
+                                    ON DELETE RESTRICT ON UPDATE CASCADE,
+    -- FK ghép: địa chỉ được chọn phải thuộc chính người mua tạo đơn
+    CONSTRAINT fk_order_address     FOREIGN KEY (AddressID, BuyerID)
+                                    REFERENCES ADDRESS(AddressID, BuyerID)
+                                    ON DELETE RESTRICT,
+    CONSTRAINT fk_order_voucher     FOREIGN KEY (VoucherID) REFERENCES VOUCHER(VoucherID)
+                                    ON DELETE RESTRICT,
+    CONSTRAINT ck_order_status      CHECK (OrderStatus IN ('PENDING','CONFIRMED','PREPARING',
+                                                           'SHIPPING','DELIVERED','COMPLETED','CANCELLED')),
+    CONSTRAINT ck_order_discount    CHECK (AppliedDiscountAmount >= 0),
+    CONSTRAINT ck_order_shipfee     CHECK (ShippingFeeAtOrder >= 0),
+    CONSTRAINT ck_order_total       CHECK (TotalAmount >= 0),
+    -- Không dùng voucher thì không có tiền giảm
+    CONSTRAINT ck_order_novoucher   CHECK (VoucherID IS NOT NULL OR AppliedDiscountAmount = 0),
+    CONSTRAINT ck_order_phone       CHECK (Phone REGEXP '^0[0-9]{9}$')
+) ENGINE = InnoDB;
+
+-- 14. ORDER_ITEM (Chi tiết đơn hàng - thực thể yếu)
+CREATE TABLE ORDER_ITEM (
+    OrderID         INT             NOT NULL,
+    ItemID          INT             NOT NULL,       -- khóa bộ phận; để NULL/0 thì trigger tự đánh số
+    ProductID       INT             NOT NULL,
+    VariantID       INT             NOT NULL,
+    Quantity        INT             NOT NULL,
+    UnitPrice       DECIMAL(15,2)   NOT NULL,       -- trigger tự lấy giá hiện tại khi thêm
+    -- Subtotal = Quantity * UnitPrice là thuộc tính dẫn xuất, không lưu (theo BTL1)
+    CONSTRAINT pk_order_item        PRIMARY KEY (OrderID, ItemID),
+    CONSTRAINT uq_orderitem_variant UNIQUE (OrderID, ProductID, VariantID),
+    CONSTRAINT fk_orderitem_order   FOREIGN KEY (OrderID) REFERENCES `ORDER`(OrderID)
+                                    ON DELETE CASCADE,
+    -- RESTRICT: không xóa phân loại đã từng được bán (chuyển sản phẩm sang INACTIVE)
+    CONSTRAINT fk_orderitem_variant FOREIGN KEY (ProductID, VariantID)
+                                    REFERENCES PRODUCT_VARIANT(ProductID, VariantID)
+                                    ON DELETE RESTRICT ON UPDATE CASCADE,
+    CONSTRAINT ck_orderitem_itemid  CHECK (ItemID > 0),
+    CONSTRAINT ck_orderitem_qty     CHECK (Quantity > 0),
+    CONSTRAINT ck_orderitem_price   CHECK (UnitPrice >= 0)
+) ENGINE = InnoDB;
+
+-- 15. PAYMENT (Giao dịch thanh toán)
+CREATE TABLE PAYMENT (
+    PaymentID       INT             NOT NULL AUTO_INCREMENT,
+    OrderID         INT             NOT NULL,
+    Method          VARCHAR(20)     NOT NULL,   -- COD | E_WALLET | BANK_TRANSFER
+    Amount          DECIMAL(15,2)   NOT NULL,
+    PaymentTime     DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    -- PENDING: chờ | SUCCESS: thành công | FAILED: thất bại | REFUNDED: đã hoàn tiền
+    PaymentStatus   VARCHAR(20)     NOT NULL DEFAULT 'PENDING',
+    -- Cột sinh ẩn: = OrderID nếu giao dịch thành công, ngược lại NULL.
+    -- UNIQUE => mỗi đơn hàng có TỐI ĐA 1 giao dịch SUCCESS.
+    SuccessOrderID  INT GENERATED ALWAYS AS (IF(PaymentStatus = 'SUCCESS', OrderID, NULL)) VIRTUAL INVISIBLE,
+    CONSTRAINT pk_payment           PRIMARY KEY (PaymentID),
+    CONSTRAINT uq_payment_success   UNIQUE (SuccessOrderID),
+    CONSTRAINT fk_payment_order     FOREIGN KEY (OrderID) REFERENCES `ORDER`(OrderID)
+                                    ON DELETE RESTRICT,
+    CONSTRAINT ck_payment_method    CHECK (Method IN ('COD','E_WALLET','BANK_TRANSFER')),
+    CONSTRAINT ck_payment_amount    CHECK (Amount >= 0),
+    CONSTRAINT ck_payment_status    CHECK (PaymentStatus IN ('PENDING','SUCCESS','FAILED','REFUNDED'))
+) ENGINE = InnoDB;
+
+-- 16. SHIPMENT (Thông tin vận chuyển)
+CREATE TABLE SHIPMENT (
+    ShipmentID      INT             NOT NULL AUTO_INCREMENT,
+    OrderID         INT             NOT NULL,
+    TrackingNumber  VARCHAR(30)     NOT NULL,
+    Carrier         VARCHAR(50)     NOT NULL,
+    ShippingFee     DECIMAL(15,2)   NOT NULL DEFAULT 0,
+    EstimatedDate   DATE            NULL,
+    ActualDate      DATETIME        NULL,
+    -- WAITING_PICKUP | IN_TRANSIT | DELIVERED | FAILED | RETURNED
+    ShipmentStatus  VARCHAR(20)     NOT NULL DEFAULT 'WAITING_PICKUP',
+    CONSTRAINT pk_shipment          PRIMARY KEY (ShipmentID),
+    CONSTRAINT uq_shipment_order    UNIQUE (OrderID),            -- quan hệ HAS_SHIPMENT 1-1
+    CONSTRAINT uq_shipment_tracking UNIQUE (TrackingNumber),
+    CONSTRAINT fk_shipment_order    FOREIGN KEY (OrderID) REFERENCES `ORDER`(OrderID)
+                                    ON DELETE RESTRICT,
+    CONSTRAINT ck_shipment_fee      CHECK (ShippingFee >= 0),
+    CONSTRAINT ck_shipment_status   CHECK (ShipmentStatus IN ('WAITING_PICKUP','IN_TRANSIT',
+                                                              'DELIVERED','FAILED','RETURNED')),
+    -- Giao thành công thì bắt buộc có ngày giao thực tế
+    CONSTRAINT ck_shipment_delivered CHECK (ShipmentStatus <> 'DELIVERED' OR ActualDate IS NOT NULL)
+) ENGINE = InnoDB;
+
+-- 18. REVIEW (Đánh giá)
+CREATE TABLE REVIEW (
+    OrderID         INT             NOT NULL,
+    ItemID          INT             NOT NULL,
+    BuyerID         INT             NOT NULL,
+    Rating          TINYINT         NOT NULL,
+    Comment         TEXT            NULL,
+    ReviewTime      DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    -- PK = khóa của ORDER_ITEM => mỗi chi tiết đơn được đánh giá tối đa 1 lần
+    CONSTRAINT pk_review            PRIMARY KEY (OrderID, ItemID),
+    CONSTRAINT fk_review_item       FOREIGN KEY (OrderID, ItemID) REFERENCES ORDER_ITEM(OrderID, ItemID)
+                                    ON DELETE RESTRICT,
+    CONSTRAINT fk_review_buyer      FOREIGN KEY (BuyerID) REFERENCES BUYER(UserID)
+                                    ON DELETE RESTRICT,
+    -- FK ghép: người đánh giá phải là người mua của đơn hàng chứa chi tiết đó
+    CONSTRAINT fk_review_orderowner FOREIGN KEY (OrderID, BuyerID) REFERENCES `ORDER`(OrderID, BuyerID)
+                                    ON DELETE RESTRICT,
+    CONSTRAINT ck_review_rating     CHECK (Rating BETWEEN 1 AND 5)
+) ENGINE = InnoDB;
+
+-- 19. COMPLAINT (Khiếu nại)
+CREATE TABLE COMPLAINT (
+    ComplaintID     INT             NOT NULL AUTO_INCREMENT,
+    BuyerID         INT             NOT NULL,
+    OrderID         INT             NOT NULL,
+    AdminID         INT             NULL,           -- NULL = chưa phân công
+    -- WRONG_ITEM | DAMAGED | NOT_AS_DESCRIBED | NOT_RECEIVED | OTHER
+    ComplaintType   VARCHAR(20)     NOT NULL,
+    Content         TEXT            NOT NULL,
+    SubmitTime      DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    -- PENDING | PROCESSING | RESOLVED | REJECTED
+    Status          VARCHAR(20)     NOT NULL DEFAULT 'PENDING',
+    Resolution      TEXT            NULL,
+    ResolvedTime    DATETIME        NULL,
+    CONSTRAINT pk_complaint             PRIMARY KEY (ComplaintID),
+    CONSTRAINT fk_complaint_buyer       FOREIGN KEY (BuyerID) REFERENCES BUYER(UserID)
+                                        ON DELETE RESTRICT,
+    -- FK ghép: người gửi khiếu nại phải là người mua sở hữu đơn hàng
+    CONSTRAINT fk_complaint_orderowner  FOREIGN KEY (OrderID, BuyerID) REFERENCES `ORDER`(OrderID, BuyerID)
+                                        ON DELETE RESTRICT,
+    CONSTRAINT fk_complaint_admin       FOREIGN KEY (AdminID) REFERENCES `ADMIN`(UserID)
+                                        ON DELETE RESTRICT,
+    CONSTRAINT ck_complaint_type        CHECK (ComplaintType IN ('WRONG_ITEM','DAMAGED','NOT_AS_DESCRIBED',
+                                                                 'NOT_RECEIVED','OTHER')),
+    CONSTRAINT ck_complaint_status      CHECK (Status IN ('PENDING','PROCESSING','RESOLVED','REJECTED')),
+    -- Chưa phân công quản trị viên thì phải ở trạng thái chờ xử lý
+    CONSTRAINT ck_complaint_assign      CHECK (AdminID IS NOT NULL OR Status = 'PENDING'),
+    -- Đã xử lý xong (RESOLVED/REJECTED) <=> có kết quả và thời gian hoàn tất
+    CONSTRAINT ck_complaint_resolved    CHECK (
+        (Status IN ('RESOLVED','REJECTED') AND Resolution IS NOT NULL AND ResolvedTime IS NOT NULL)
+     OR (Status IN ('PENDING','PROCESSING') AND Resolution IS NULL AND ResolvedTime IS NULL)),
+    -- Thời gian hoàn tất không sớm hơn thời gian gửi
+    CONSTRAINT ck_complaint_time        CHECK (ResolvedTime IS NULL OR ResolvedTime >= SubmitTime)
+) ENGINE = InnoDB;
+\end{lstlisting}
+
+\textbf{Trigger kiểm tra ràng buộc ngữ nghĩa} (không khai báo được bằng \texttt{CHECK}). Mã nguồn đầy đủ nằm ở file \texttt{TV1\_1.1\_create\_tables\_triggers.sql}.
+
+\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1501\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.5204\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3195\linewidth-2\tabcolsep-1pt\relax}|}\hline
+\textbf{Ràng buộc} & \textbf{Nội dung} & \textbf{Trigger} \\\hline
+\endhead
+RB1 & Mỗi USER thuộc ít nhất 1 vai trò; không xóa vai trò cuối cùng & \texttt{trg\_buyer\_bd}, \texttt{trg\_seller\_bd}, \texttt{trg\_admin\_bd} \\\hline
+RB2 & Chỉ người bán VERIFIED mới được tạo cửa hàng & \texttt{trg\_shop\_bi}, \texttt{trg\_shop\_bu} \\\hline
+RB3 & Cây danh mục không tự làm cha, không có chu trình & \texttt{trg\_category\_bi}, \texttt{trg\_category\_bu} \\\hline
+RB4 & Mỗi sản phẩm có ít nhất 1 phân loại & \texttt{trg\_variant\_bd}, \texttt{trg\_variant\_bu} \\\hline
+RB5, RB6 & Cửa hàng đang hoạt động; sao lưu địa chỉ; voucher còn hạn, còn lượt, đủ giá trị tối thiểu & \texttt{trg\_order\_bi} \\\hline
+RB7 & Không lùi trạng thái đơn; đơn đã chốt không đổi tiền, địa chỉ; hủy đơn thì hoàn kho; không xóa đơn đã giao dịch & \texttt{trg\_order\_bu}, \texttt{trg\_order\_au}, \texttt{trg\_order\_bd} \\\hline
+RB8 & Chi tiết đơn cùng cửa hàng, sản phẩm đang bán, đủ tồn kho, giữ đơn giá, trừ kho & \texttt{trg\_orderitem\_bi}, \texttt{trg\_orderitem\_bu}, \texttt{trg\_orderitem\_bd} \\\hline
+RB9 & Thanh toán thành công: đơn không bị hủy, số tiền = tổng tiền đơn & \texttt{trg\_payment\_bi}, \texttt{trg\_payment\_bu} \\\hline
+RB10 & Vận chuyển: ngày giao hợp lệ, đơn đã hủy không được giao & \texttt{trg\_shipment\_bi}, \texttt{trg\_shipment\_bu} \\\hline
+RB6 & Không giảm \texttt{MaxUsage} dưới số lượt đã dùng & \texttt{trg\_voucher\_bu} \\\hline
+RB11 & Chỉ đánh giá đơn đã hoàn thành & \texttt{trg\_review\_bi}, \texttt{trg\_review\_bu} \\\hline
+RB12 & Khiếu nại gửi sau khi đặt đơn; khiếu nại đã đóng không được sửa & \texttt{trg\_complaint\_bi}, \texttt{trg\_complaint\_bu} \\\hline
+\end{longtable}\endgroup\end{center}
+
+\subsection{Câu lệnh thêm dữ liệu}
+
+Dữ liệu mẫu nằm trong \texttt{TV2\_napdulieu.sql}, chạy sau script 1.1. Script được viết để đi qua tất cả trigger của câu 1.1: đơn hàng tạo ở trạng thái PENDING, thêm chi tiết đơn (trigger tự lấy đơn giá và trừ tồn kho), ghi thanh toán rồi mới chuyển trạng thái đơn. Người dùng 1--7 là người mua (7 vừa mua vừa bán), 7--13 là người bán, 14--18 là quản trị viên.
+
+Ví dụ câu lệnh thêm dữ liệu cho hai bảng đầu (các bảng còn lại xem trong file):
+
+\begin{lstlisting}
+SET NAMES utf8mb4;
+USE shopee_db;
+
+-- 1. USER: 1-7 người mua (7 vừa mua vừa bán), 7-13 người bán, 14-18 quản trị viên
+INSERT INTO `USER` (UserID, Email, Phone, LastName, MiddleName, FirstName, PasswordHash, RegisterDate, AccountStatus) VALUES
+ (1,  'an.nguyen@gmail.com',       '0901234561', 'Nguyễn', 'Văn',   'An',    '$2b$12$k9Qv1fXo3nWm8ZcT2yLpUeR7sHd4GjA6bN0iVqE5wKtY1uMxCzO2a', '2024-03-12 09:15:00', 'ACTIVE'),
+ (2,  'binh.tran@gmail.com',       '0912345672', 'Trần',   'Thị',   'Bình',  '$2b$12$P3wR8tYu1iOp5aSd7fGh9jKl2zXc4vBn6mQw0eRt3yUi8oPa1sDf2', '2024-05-20 14:02:00', 'ACTIVE'),
+ (3,  'cuong.le@gmail.com',        '0987654323', 'Lê',     'Hoàng', 'Cường', '$2b$12$Zx7Cv2Bn9Mq4Wa6Se1Dr8Ft3Gy5Hu0Ji7Ko2Lp4Qw9Er6Ty1Ui3Op', '2024-07-01 08:30:00', 'ACTIVE'),
+ (4,  'duy.pham@gmail.com',        '0934567894', 'Phạm',   'Minh',  'Duy',   '$2b$12$Lm5Nb8Vc1Xz4Aq7Sw0De3Fr6Gt9Hy2Ju5Ki8Lo1Pm4Qn7Rb0Sc3Td', '2024-09-18 19:45:00', 'ACTIVE'),
+ (5,  'ha.vo@gmail.com',           '0976543215', 'Võ',     'Thu',   'Hà',    '$2b$12$Qa2Ws5Ed8Rf1Tg4Yh7Uj0Ik3Ol6Pz9Xc2Vb5Nm8Mq1Aw4Se7Dr0Ft', '2025-01-05 10:10:00', 'ACTIVE'),
+ (6,  'huy.dang@gmail.com',        '0909876546', 'Đặng',   'Quốc',  'Huy',   '$2b$12$Yu6Ti9Ro2Ep5Wq8Az1Sx4Dc7Fv0Gb3Hn6Jm9Kl2Pq5Wr8Et1Yt4Ui', '2025-04-22 21:00:00', 'WARNED'),
+ (7,  'lan.bui@gmail.com',         '0938123457', 'Bùi',    'Thanh', 'Lan',   '$2b$12$Bv3Nc6Mx9Za2Sq5Wd8Ef1Rg4Th7Yj0Uk3Il6Op9Pa2Sd5Fg8Hj1Kl', '2023-11-02 16:20:00', 'ACTIVE'),
+ (8,  'khang.hoang@gmail.com',     '0918234568', 'Hoàng',  'Gia',   'Khang', '$2b$12$Ws4Ed7Rf0Tg3Yh6Uj9Ik2Ol5Pz8Xc1Vb4Nm7Mq0Aw3Se6Dr9Ft2Gy', '2023-12-15 11:11:00', 'ACTIVE'),
+ (9,  'linh.ngo@gmail.com',        '0978345679', 'Ngô',    'Mỹ',    'Linh',  '$2b$12$Er5Tg8Yh1Uj4Ik7Ol0Pz3Xc6Vb9Nm2Mq5Aw8Se1Dr4Ft7Gy0Hu3Ji', '2024-02-28 13:40:00', 'ACTIVE'),
+ (10, 'nam.do@gmail.com',          '0968456780', 'Đỗ',     'Thành', 'Nam',   '$2b$12$Rt6Yh9Uj2Ik5Ol8Pz1Xc4Vb7Nm0Mq3Aw6Se9Dr2Ft5Gy8Hu1Ji4Ko', '2024-06-10 09:00:00', 'ACTIVE'),
+ (11, 'oanh.huynh@gmail.com',      '0948567891', 'Huỳnh',  'Ngọc',  'Oanh',  '$2b$12$Ty7Uj0Ik3Ol6Pz9Xc2Vb5Nm8Mq1Aw4Se7Dr0Ft3Gy6Hu9Ji2Ko5Lp', '2024-08-08 08:08:00', 'ACTIVE'),
+ (12, 'phuc.truong@gmail.com',     '0928678902', 'Trương', 'Văn',   'Phúc',  '$2b$12$Uj8Ik1Ol4Pz7Xc0Vb3Nm6Mq9Aw2Se5Dr8Ft1Gy4Hu7Ji0Ko3Lp6Qa', '2026-10-30 15:30:00', 'ACTIVE'),
+ (13, 'quynh.ly@gmail.com',        '0908789013', 'Lý',     'Thị',   'Quỳnh', '$2b$12$Ik9Ol2Pz5Xc8Vb1Nm4Mq7Aw0Se3Dr6Ft9Gy2Hu5Ji8Ko1Lp4Qa7Ws', '2026-09-14 10:45:00', 'RESTRICTED'),
+ (14, 'son.phan@shopee-admin.vn',  '0283900014', 'Phan',   'Minh',  'Sơn',   '$2b$12$Ol0Pz3Xc6Vb9Nm2Mq5Aw8Se1Dr4Ft7Gy0Hu3Ji6Ko9Lp2Qa5Ws8Ed', '2022-01-10 08:00:00', 'ACTIVE'),
+ (15, 'trang.mai@shopee-admin.vn', '0283900015', 'Mai',    'Thùy',  'Trang', '$2b$12$Pz1Xc4Vb7Nm0Mq3Aw6Se9Dr2Ft5Gy8Hu1Ji4Ko7Lp0Qa3Ws6Ed9Rf', '2022-06-01 08:00:00', 'ACTIVE'),
+ (16, 'tam.vu@shopee-admin.vn',    '0283900016', 'Vũ',     'Đức',   'Tâm',   '$2b$12$Xc2Vb5Nm8Mq1Aw4Se7Dr0Ft3Gy6Hu9Ji2Ko5Lp8Qa1Ws4Ed7Rf0Tg', '2023-03-15 08:00:00', 'ACTIVE'),
+ (17, 'uyen.cao@shopee-admin.vn',  '0283900017', 'Cao',    'Phương','Uyên',  '$2b$12$Vb3Nm6Mq9Aw2Se5Dr8Ft1Gy4Hu7Ji0Ko3Lp6Qa9Ws2Ed5Rf8Tg1Yh', '2024-02-19 08:00:00', 'ACTIVE'),
+ (18, 'vinh.ta@shopee-admin.vn',   '0283900018', 'Tạ',     'Quang', 'Vinh',  '$2b$12$Nm4Mq7Aw0Se3Dr6Ft9Gy2Hu5Ji8Ko1Lp4Qa7Ws0Ed3Rf6Tg9Yh2Uj', '2025-08-04 08:00:00', 'ACTIVE');
+
+-- 2. BUYER
+INSERT INTO BUYER (UserID, MembershipTier, RewardPoints) VALUES
+ (1, 'GOLD', 1250), (2, 'DIAMOND', 4820), (3, 'SILVER', 560), (4, 'SILVER', 730),
+ (5, 'BRONZE', 90), (6, 'BRONZE', 150), (7, 'GOLD', 2100);
+\end{lstlisting}
+
+\textbf{Kết quả dữ liệu của các bảng trong CSDL.} Chạy \texttt{SELECT * FROM \textless{}tên bảng\textgreater{};} cho từng bảng và chèn ảnh chụp vào đây (bắt buộc theo yêu cầu báo cáo).
+
+\selectshot[\dimexpr\paperwidth-2.5cm\relax]{01_user}{USER}
+
+\selectshot{02_buyer}{BUYER}
+
+\selectshot{03_seller}{SELLER}
+
+\selectshot{04_admin}{ADMIN}
+
+\selectshot{05_shop}{SHOP}
+
+\selectshot{06_address}{ADDRESS}
+
+\selectshot{07_category}{CATEGORY}
+
+\selectshot{08_product}{PRODUCT}
+
+\selectshot{09_product_image}{PRODUCT\_IMAGE}
+
+\selectshot{10_product_variant}{PRODUCT\_VARIANT}
+
+\selectshot{11_cart}{CART}
+
+\selectshot{12_cart_item}{CART\_ITEM}
+
+\selectshot{13_voucher}{VOUCHER}
+
+\noindent\textit{Lưu ý:} \texttt{ORDER} là từ khóa dành riêng trong MySQL. Vì vậy, truy vấn \verb|SELECT * FROM ORDER;| sẽ báo lỗi cú pháp do là 1 từ khóa riêng; cần đặt tên bảng trong dấu backtick như \verb|SELECT * FROM `ORDER`;|.
+
+\selectshot[\dimexpr\paperwidth-2.5cm\relax]{14_order}{`ORDER`}
+
+\selectshot{15_order_item}{ORDER\_ITEM}
+
+\selectshot{16_payment}{PAYMENT}
+
+\selectshot{17_shipment}{SHIPMENT}
+
+\selectshot{18_review}{REVIEW}
+
+\selectshot[\dimexpr\paperwidth-2.5cm\relax]{19_complaint}{COMPLAINT}
+
+\clearpage
+
+\section{Trigger -- Thủ tục -- Hàm}
+
+\subsection{Thủ tục INSERT / UPDATE / DELETE dữ liệu vào 1 bảng}
+
+\textbf{Bảng dữ liệu:} \texttt{PRODUCT} (file \texttt{TV3\_2.1\_thu\_tuc\_PRODUCT.sql}). MySQL không có \texttt{CREATE OR ALTER}, nên mỗi thủ tục được xóa bằng \texttt{DROP PROCEDURE IF EXISTS} rồi tạo lại. Mọi lỗi nghiệp vụ được báo bằng \texttt{SIGNAL SQLSTATE '45000'} kèm thông báo tiếng Việt cụ thể.
+
+\begin{lstlisting}
+USE shopee_db;
+DROP PROCEDURE IF EXISTS sp_product_them;
+DROP PROCEDURE IF EXISTS sp_product_sua;
+DROP PROCEDURE IF EXISTS sp_product_xoa;
+\end{lstlisting}
+
+\subsubsection{Thủ tục INSERT: \texttt{sp\_product\_them}}
+
+\textbf{Mô tả thủ tục:} người bán dùng thủ tục này để đăng một sản phẩm mới lên cửa hàng của mình. Thủ tục kiểm tra theo thứ tự:
+
+\begin{enumerate}
+
+    \item Cửa hàng tồn tại và đang \texttt{ACTIVE} hoặc \texttt{WARNED}.
+
+    \item Danh mục tồn tại và là danh mục lá (không còn danh mục con).
+
+    \item Tên sản phẩm không rỗng, tối đa 200 ký tự, không trùng tên sản phẩm khác trong cùng cửa hàng.
+
+    \item Mô tả tối đa 5.000 ký tự.
+
+    \item Trạng thái hợp lệ; sản phẩm mới không được ở trạng thái \texttt{BANNED}.
+
+\end{enumerate}
+
+Nếu hợp lệ, thủ tục thêm sản phẩm với ngày đăng là thời điểm hiện tại và trả về mã sản phẩm mới.
+
+\textbf{Input:} \texttt{p\_shop\_id} (mã cửa hàng), \texttt{p\_category\_id} (mã danh mục), \texttt{p\_product\_name} (tên), \texttt{p\_description} (mô tả, có thể NULL), \texttt{p\_product\_status} (ACTIVE / HIDDEN / INACTIVE; NULL = ACTIVE).
+
+\textbf{Output:} \texttt{p\_product\_id} (tham số OUT, mã sản phẩm vừa tạo) và một dòng mới trong \texttt{PRODUCT}; hoặc lỗi 45000 kèm thông báo.
+
+\textbf{Câu lệnh tạo thủ tục:}
+
+\begin{lstlisting}
+DELIMITER $$
+CREATE PROCEDURE sp_product_them(
+    IN  p_shop_id        INT,
+    IN  p_category_id    INT,
+    IN  p_product_name   VARCHAR(200),
+    IN  p_description    TEXT,
+    IN  p_product_status VARCHAR(20),
+    OUT p_product_id     INT
+)
+BEGIN
+    DECLARE v_shop_status   VARCHAR(20) DEFAULT NULL;
+    DECLARE v_category_name VARCHAR(100) DEFAULT NULL;
+    DECLARE v_child_count   INT DEFAULT 0;
+    DECLARE v_dup_id        INT DEFAULT NULL;
+    DECLARE v_name          VARCHAR(200);
+    DECLARE v_status        VARCHAR(20);
+    DECLARE v_msg           VARCHAR(128);
+
+    SET p_product_id = NULL;
+    SET v_name   = TRIM(IFNULL(p_product_name, ''));
+    SET v_status = UPPER(TRIM(IFNULL(p_product_status, 'ACTIVE')));
+
+    -- Cửa hàng phải tồn tại và đang hoạt động
+    IF p_shop_id IS NULL OR p_shop_id <= 0 THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Mã cửa hàng không hợp lệ (phải là số nguyên dương).';
+    END IF;
+
+    SELECT ShopStatus INTO v_shop_status FROM SHOP WHERE ShopID = p_shop_id;
+    IF v_shop_status IS NULL THEN
+        SET v_msg = CONCAT('Cửa hàng ', p_shop_id, ' không tồn tại.');
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = v_msg;
+    END IF;
+    IF v_shop_status NOT IN ('ACTIVE', 'WARNED') THEN
+        SET v_msg = CONCAT('Cửa hàng ', p_shop_id, ' đang ', v_shop_status,
+                           ', không được đăng bán sản phẩm mới.');
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = v_msg;
+    END IF;
+
+    -- Danh mục phải tồn tại và là danh mục lá
+    IF p_category_id IS NULL OR p_category_id <= 0 THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Mã danh mục không hợp lệ (phải là số nguyên dương).';
+    END IF;
+
+    SELECT CategoryName INTO v_category_name
+      FROM CATEGORY WHERE CategoryID = p_category_id;
+    IF v_category_name IS NULL THEN
+        SET v_msg = CONCAT('Danh mục ', p_category_id, ' không tồn tại.');
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = v_msg;
+    END IF;
+
+    SELECT COUNT(*) INTO v_child_count
+      FROM CATEGORY WHERE ParentCategoryID = p_category_id;
+    IF v_child_count > 0 THEN
+        SET v_msg = CONCAT('Danh mục "', v_category_name,
+                           '" còn danh mục con; hãy chọn danh mục lá.');
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = v_msg;
+    END IF;
+
+    -- Tên sản phẩm
+    IF v_name = '' THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Tên sản phẩm không được để trống.';
+    END IF;
+    IF CHAR_LENGTH(v_name) > 200 THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Tên sản phẩm không được vượt quá 200 ký tự.';
+    END IF;
+
+    -- Không trùng tên trong cùng cửa hàng
+    SELECT ProductID INTO v_dup_id
+      FROM PRODUCT
+     WHERE ShopID = p_shop_id AND ProductName = v_name
+     LIMIT 1;
+    IF v_dup_id IS NOT NULL THEN
+        SET v_msg = CONCAT('Cửa hàng đã có sản phẩm cùng tên (ProductID = ',
+                           v_dup_id, ').');
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = v_msg;
+    END IF;
+
+    -- Mô tả
+    IF CHAR_LENGTH(IFNULL(p_description, '')) > 5000 THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Mô tả sản phẩm không được vượt quá 5.000 ký tự.';
+    END IF;
+
+    -- Trạng thái (sản phẩm mới không được BANNED)
+    IF v_status NOT IN ('ACTIVE', 'HIDDEN', 'INACTIVE', 'BANNED') THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Trạng thái không hợp lệ (ACTIVE/HIDDEN/INACTIVE/BANNED).';
+    END IF;
+    IF v_status = 'BANNED' THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Sản phẩm mới không được tạo ở trạng thái BANNED.';
+    END IF;
+
+    INSERT INTO PRODUCT (ShopID, CategoryID, ProductName, Description,
+                         PostedDate, ProductStatus)
+    VALUES (p_shop_id, p_category_id, v_name,
+            NULLIF(TRIM(p_description), ''), NOW(), v_status);
+
+    SET p_product_id = LAST_INSERT_ID();
+END$$
+DELIMITER ;
+\end{lstlisting}
+
+\textbf{Nhóm câu lệnh thực thi thủ tục mẫu:}
+
+\begin{lstlisting}
+START TRANSACTION;
+-- 1.1 Thêm hợp lệ
+CALL sp_product_them(1, 13, 'Áo thun nam test TV3',
+                     'Sản phẩm được tạo bởi thủ tục sp_product_them', 'HIDDEN', @new_id);
+SELECT @new_id AS san_pham_vua_tao;
+SELECT ProductID, ShopID, CategoryID, ProductName, ProductStatus, PostedDate
+  FROM PRODUCT WHERE ProductID = @new_id;
+-- 1.2 Lỗi: trùng tên trong cùng cửa hàng
+CALL sp_product_them(1, 13, 'Áo thun nam cotton basic', NULL, 'ACTIVE', @x);
+-- 1.3 Lỗi: chọn danh mục cha
+CALL sp_product_them(1, 1, 'Sản phẩm thuộc danh mục cha', NULL, 'ACTIVE', @x);
+-- 1.4 Lỗi: tên sản phẩm rỗng
+CALL sp_product_them(1, 13, '    ', NULL, 'ACTIVE', @x);
+-- 1.5 Lỗi: cửa hàng không tồn tại
+CALL sp_product_them(999, 13, 'Sản phẩm của shop lạ', NULL, 'ACTIVE', @x);
+-- 1.6 Lỗi: tạo mới với trạng thái BANNED
+CALL sp_product_them(1, 13, 'Sản phẩm vi phạm', NULL, 'BANNED', @x);
+ROLLBACK;
+\end{lstlisting}
+
+\textbf{Kết quả mong đợi} (đã chạy trên dữ liệu mẫu):
+
+\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.3580\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.6320\linewidth-2\tabcolsep-1pt\relax}|}\hline
+\textbf{Trường hợp} & \textbf{Kết quả} \\\hline
+\endhead
+1.1 Hợp lệ & Tạo sản phẩm mới ở trạng thái HIDDEN, \texttt{@new\_id} = mã sản phẩm vừa tạo \\\hline
+1.2 Trùng tên & \texttt{Cửa hàng đã có sản phẩm cùng tên (ProductID = 1).} \\\hline
+1.3 Danh mục cha & \texttt{Danh mục "Thời trang" còn danh mục con; hãy chọn danh mục lá.} \\\hline
+1.4 Tên rỗng & \texttt{Tên sản phẩm không được để trống.} \\\hline
+1.5 Shop không tồn tại & \texttt{Cửa hàng 999 không tồn tại.} \\\hline
+1.6 Tạo với BANNED & \texttt{Sản phẩm mới không được tạo ở trạng thái BANNED.} \\\hline
+\end{longtable}\endgroup\end{center}
+
+\resultshot{2_1a_sp_product_them}{Kết quả thực thi thủ tục \texttt{sp\_product\_them}}
+
+\subsubsection{Thủ tục UPDATE: \texttt{sp\_product\_sua}}
+
+\textbf{Mô tả thủ tục:} người bán sửa thông tin sản phẩm; quản trị viên dùng cùng thủ tục để gỡ sản phẩm vi phạm (chuyển sang \texttt{BANNED}). Ngoài các kiểm tra của thủ tục thêm, thủ tục sửa còn kiểm tra:
+
+\begin{enumerate}
+
+    \item Sản phẩm tồn tại và chưa bị \texttt{BANNED} (\texttt{BANNED} là trạng thái cuối, không sửa được nữa).
+
+    \item Không được đổi cửa hàng nếu sản phẩm đã phát sinh đơn hàng hoặc đang có trong giỏ hàng.
+
+    \item Tên mới không trùng với sản phẩm khác (trừ chính nó) trong cùng cửa hàng.
+
+\end{enumerate}
+
+\textbf{Input:} \texttt{p\_product\_id} (mã sản phẩm cần sửa) và các giá trị mới \texttt{p\_shop\_id}, \texttt{p\_category\_id}, \texttt{p\_product\_name}, \texttt{p\_description}, \texttt{p\_product\_status}.
+
+\textbf{Output:} dòng sản phẩm trong \texttt{PRODUCT} được cập nhật; hoặc lỗi 45000 kèm thông báo.
+
+\textbf{Câu lệnh tạo thủ tục:}
+
+\begin{lstlisting}
+DELIMITER $$
+CREATE PROCEDURE sp_product_sua(
+    IN p_product_id     INT,
+    IN p_shop_id        INT,
+    IN p_category_id    INT,
+    IN p_product_name   VARCHAR(200),
+    IN p_description    TEXT,
+    IN p_product_status VARCHAR(20)
+)
+BEGIN
+    DECLARE v_old_shop      INT DEFAULT NULL;
+    DECLARE v_old_status    VARCHAR(20) DEFAULT NULL;
+    DECLARE v_shop_status   VARCHAR(20) DEFAULT NULL;
+    DECLARE v_category_name VARCHAR(100) DEFAULT NULL;
+    DECLARE v_child_count   INT DEFAULT 0;
+    DECLARE v_dup_id        INT DEFAULT NULL;
+    DECLARE v_name          VARCHAR(200);
+    DECLARE v_status        VARCHAR(20);
+    DECLARE v_msg           VARCHAR(128);
+
+    IF p_product_id IS NULL OR p_product_id <= 0 THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Mã sản phẩm không hợp lệ (phải là số nguyên dương).';
+    END IF;
+
+    SELECT ShopID, ProductStatus INTO v_old_shop, v_old_status
+      FROM PRODUCT WHERE ProductID = p_product_id;
+    IF v_old_shop IS NULL THEN
+        SET v_msg = CONCAT('Sản phẩm ', p_product_id, ' không tồn tại.');
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = v_msg;
+    END IF;
+    IF v_old_status = 'BANNED' THEN
+        SET v_msg = CONCAT('Sản phẩm ', p_product_id,
+                           ' đã bị BANNED, không được phép sửa.');
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = v_msg;
+    END IF;
+
+    SET v_name   = TRIM(IFNULL(p_product_name, ''));
+    SET v_status = UPPER(TRIM(IFNULL(p_product_status, 'ACTIVE')));
+
+    -- Cửa hàng phải tồn tại và đang hoạt động
+    IF p_shop_id IS NULL OR p_shop_id <= 0 THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Mã cửa hàng không hợp lệ (phải là số nguyên dương).';
+    END IF;
+
+    SELECT ShopStatus INTO v_shop_status FROM SHOP WHERE ShopID = p_shop_id;
+    IF v_shop_status IS NULL THEN
+        SET v_msg = CONCAT('Cửa hàng ', p_shop_id, ' không tồn tại.');
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = v_msg;
+    END IF;
+    IF v_shop_status NOT IN ('ACTIVE', 'WARNED') THEN
+        SET v_msg = CONCAT('Cửa hàng ', p_shop_id, ' đang ', v_shop_status,
+                           ', không được sửa sản phẩm.');
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = v_msg;
+    END IF;
+
+    -- Không đổi cửa hàng nếu sản phẩm đã bán hoặc đang trong giỏ
+    IF p_shop_id <> v_old_shop THEN
+        IF EXISTS (SELECT 1 FROM ORDER_ITEM WHERE ProductID = p_product_id) THEN
+            SET v_msg = CONCAT('Sản phẩm ', p_product_id,
+                               ' đã phát sinh đơn hàng, không được đổi cửa hàng.');
+            SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = v_msg;
+        END IF;
+        IF EXISTS (SELECT 1 FROM CART_ITEM WHERE ProductID = p_product_id) THEN
+            SET v_msg = CONCAT('Sản phẩm ', p_product_id,
+                               ' đang có trong giỏ hàng, không được đổi cửa hàng.');
+            SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = v_msg;
+        END IF;
+    END IF;
+
+    -- Danh mục phải tồn tại và là danh mục lá
+    IF p_category_id IS NULL OR p_category_id <= 0 THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Mã danh mục không hợp lệ (phải là số nguyên dương).';
+    END IF;
+
+    SELECT CategoryName INTO v_category_name
+      FROM CATEGORY WHERE CategoryID = p_category_id;
+    IF v_category_name IS NULL THEN
+        SET v_msg = CONCAT('Danh mục ', p_category_id, ' không tồn tại.');
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = v_msg;
+    END IF;
+
+    SELECT COUNT(*) INTO v_child_count
+      FROM CATEGORY WHERE ParentCategoryID = p_category_id;
+    IF v_child_count > 0 THEN
+        SET v_msg = CONCAT('Danh mục "', v_category_name,
+                           '" còn danh mục con; hãy chọn danh mục lá.');
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = v_msg;
+    END IF;
+
+    -- Tên sản phẩm
+    IF v_name = '' THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Tên sản phẩm không được để trống.';
+    END IF;
+    IF CHAR_LENGTH(v_name) > 200 THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Tên sản phẩm không được vượt quá 200 ký tự.';
+    END IF;
+
+    -- Không trùng tên trong cùng cửa hàng
+    SELECT ProductID INTO v_dup_id
+      FROM PRODUCT
+     WHERE ShopID = p_shop_id
+       AND ProductName = v_name
+       AND ProductID <> p_product_id
+     LIMIT 1;
+    IF v_dup_id IS NOT NULL THEN
+        SET v_msg = CONCAT('Cửa hàng đã có sản phẩm cùng tên (ProductID = ',
+                           v_dup_id, ').');
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = v_msg;
+    END IF;
+
+    -- Mô tả và trạng thái
+    IF CHAR_LENGTH(IFNULL(p_description, '')) > 5000 THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Mô tả sản phẩm không được vượt quá 5.000 ký tự.';
+    END IF;
+    IF v_status NOT IN ('ACTIVE', 'HIDDEN', 'INACTIVE', 'BANNED') THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Trạng thái không hợp lệ (ACTIVE/HIDDEN/INACTIVE/BANNED).';
+    END IF;
+
+    UPDATE PRODUCT
+       SET ShopID        = p_shop_id,
+           CategoryID    = p_category_id,
+           ProductName   = v_name,
+           Description   = NULLIF(TRIM(p_description), ''),
+           ProductStatus = v_status
+     WHERE ProductID = p_product_id;
+END$$
+DELIMITER ;
+\end{lstlisting}
+
+\textbf{Nhóm câu lệnh thực thi thủ tục mẫu} (chạy tiếp sau phần a, trong cùng transaction):
+
+\begin{lstlisting}
+-- 2.1 Sửa hợp lệ sản phẩm vừa tạo
+CALL sp_product_sua(@new_id, 1, 13, 'Áo thun nam test TV3 (đã sửa)', 'Mô tả sau khi sửa', 'ACTIVE');
+SELECT ProductID, ProductName, Description, ProductStatus FROM PRODUCT WHERE ProductID = @new_id;
+-- 2.2 Lỗi: đổi cửa hàng của sản phẩm đã bán
+CALL sp_product_sua(4, 1, 9, 'Cáp sạc nhanh USB-C 1m', NULL, 'ACTIVE');
+-- 2.3 Đổi cửa hàng hợp lệ: sản phẩm 10 chưa bán
+CALL sp_product_sua(10, 1, 8, 'Tai nghe chụp tai Studio Pro', NULL, 'INACTIVE');
+-- 2.4 Lỗi: đổi tên trùng trong cùng cửa hàng
+CALL sp_product_sua(@new_id, 1, 13, 'Áo thun nam cotton basic', NULL, 'ACTIVE');
+-- 2.5 Lỗi: sản phẩm không tồn tại
+CALL sp_product_sua(999, 1, 13, 'Không có sản phẩm này', NULL, 'ACTIVE');
+-- 2.6 Chuyển sản phẩm vừa tạo sang BANNED, 2.7 Lỗi: sửa sản phẩm đã BANNED
+CALL sp_product_sua(@new_id, 1, 13, 'Áo thun nam test TV3 (đã sửa)', NULL, 'BANNED');
+CALL sp_product_sua(@new_id, 1, 13, 'Sửa sau khi bị BANNED', NULL, 'ACTIVE');
+\end{lstlisting}
+
+\textbf{Kết quả mong đợi:}
+
+\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.3664\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.6236\linewidth-2\tabcolsep-1pt\relax}|}\hline
+\textbf{Trường hợp} & \textbf{Kết quả} \\\hline
+\endhead
+2.1 Sửa hợp lệ & Tên, mô tả được cập nhật, trạng thái ACTIVE \\\hline
+2.2 Đổi shop khi đã bán & \texttt{Sản phẩm 4 đã phát sinh đơn hàng, không được đổi cửa hàng.} \\\hline
+2.3 Đổi shop hợp lệ & Sản phẩm 10 chuyển sang cửa hàng 1 \\\hline
+2.4 Trùng tên & \texttt{Cửa hàng đã có sản phẩm cùng tên (ProductID = 1).} \\\hline
+2.5 Không tồn tại & \texttt{Sản phẩm 999 không tồn tại.} \\\hline
+2.6 Chuyển BANNED & Trạng thái thành BANNED \\\hline
+2.7 Sửa khi đã BANNED & \texttt{Sản phẩm \textless{}mã\textgreater{} đã bị BANNED, không được phép sửa.} \\\hline
+\end{longtable}\endgroup\end{center}
+
+\resultshot{2_1b_sp_product_sua}{Kết quả thực thi thủ tục \texttt{sp\_product\_sua}}
+
+\subsubsection{Thủ tục DELETE: \texttt{sp\_product\_xoa}}
+
+\textbf{Mô tả thủ tục:} người bán xóa hẳn một sản phẩm đăng nhầm. Thủ tục chỉ cho xóa khi sản phẩm chưa phát sinh đơn hàng và không nằm trong giỏ hàng nào, để giữ lịch sử giao dịch. Trường hợp khác, thủ tục gợi ý chuyển sản phẩm sang \texttt{INACTIVE} hoặc \texttt{HIDDEN}. Khi xóa, ảnh và phân loại của sản phẩm bị xóa theo nhờ \texttt{ON DELETE CASCADE}.
+
+\textbf{Input:} \texttt{p\_product\_id} (mã sản phẩm cần xóa).
+
+\textbf{Output:} sản phẩm bị xóa khỏi \texttt{PRODUCT}; hoặc lỗi 45000 kèm thông báo.
+
+\textbf{Câu lệnh tạo thủ tục:}
+
+\begin{lstlisting}
+DELIMITER $$
+CREATE PROCEDURE sp_product_xoa(
+    IN p_product_id INT
+)
+BEGIN
+    DECLARE v_name        VARCHAR(200) DEFAULT NULL;
+    DECLARE v_order_count INT DEFAULT 0;
+    DECLARE v_cart_count  INT DEFAULT 0;
+    DECLARE v_msg         VARCHAR(128);
+
+    IF p_product_id IS NULL OR p_product_id <= 0 THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Mã sản phẩm không hợp lệ (phải là số nguyên dương).';
+    END IF;
+
+    SELECT ProductName INTO v_name
+      FROM PRODUCT WHERE ProductID = p_product_id;
+    IF v_name IS NULL THEN
+        SET v_msg = CONCAT('Sản phẩm ', p_product_id, ' không tồn tại.');
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = v_msg;
+    END IF;
+
+    SELECT COUNT(*) INTO v_order_count
+      FROM ORDER_ITEM WHERE ProductID = p_product_id;
+    IF v_order_count > 0 THEN
+        SET v_msg = CONCAT('Không thể xóa sản phẩm ', p_product_id,
+                           ': đã phát sinh đơn hàng. Hãy chuyển INACTIVE/HIDDEN.');
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = v_msg;
+    END IF;
+
+    SELECT COUNT(*) INTO v_cart_count
+      FROM CART_ITEM WHERE ProductID = p_product_id;
+    IF v_cart_count > 0 THEN
+        SET v_msg = CONCAT('Không thể xóa sản phẩm ', p_product_id,
+                           ': đang có trong giỏ hàng. Hãy chuyển INACTIVE/HIDDEN.');
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = v_msg;
+    END IF;
+
+    DELETE FROM PRODUCT WHERE ProductID = p_product_id;
+END$$
+DELIMITER ;
+\end{lstlisting}
+
+\textbf{Nhóm câu lệnh thực thi thủ tục mẫu:}
+
+\begin{lstlisting}
+-- 3.1 Lỗi: xóa sản phẩm đã phát sinh đơn hàng
+CALL sp_product_xoa(1);
+-- 3.2 Lỗi: xóa sản phẩm đang có trong giỏ hàng
+INSERT INTO CART_ITEM (CartID, ProductID, VariantID, Quantity) VALUES (5, 10, 1, 1);
+CALL sp_product_xoa(10);
+DELETE FROM CART_ITEM WHERE CartID = 5 AND ProductID = 10;
+-- 3.3 Xóa hợp lệ sản phẩm 10
+CALL sp_product_xoa(10);
+SELECT COUNT(*) AS con_lai_san_pham_10 FROM PRODUCT WHERE ProductID = 10;
+-- 3.4 Lỗi: xóa lại sản phẩm 10 vừa xóa
+CALL sp_product_xoa(10);
+ROLLBACK;
+\end{lstlisting}
+
+\textbf{Kết quả mong đợi:}
+
+\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.3218\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.6682\linewidth-2\tabcolsep-1pt\relax}|}\hline
+\textbf{Trường hợp} & \textbf{Kết quả} \\\hline
+\endhead
+3.1 Đã có đơn hàng & \texttt{Không thể xóa sản phẩm 1: đã phát sinh đơn hàng. Hãy chuyển INACTIVE/HIDDEN.} \\\hline
+3.2 Đang trong giỏ & \texttt{Không thể xóa sản phẩm 10: đang có trong giỏ hàng. Hãy chuyển INACTIVE/HIDDEN.} \\\hline
+3.3 Xóa hợp lệ & \texttt{con\_lai\_san\_pham\_10} = 0 \\\hline
+3.4 Xóa lại & \texttt{Sản phẩm 10 không tồn tại.} \\\hline
+\end{longtable}\endgroup\end{center}
+
+\resultshot{2_1c_sp_product_xoa}{Kết quả thực thi thủ tục \texttt{sp\_product\_xoa}}
+
+\subsection{Trigger}
+
+Cả hai nhóm trigger đều kiểm tra hoặc tính toán dựa trên nhiều dòng, nhiều bảng, nên không thể khai báo bằng \texttt{CHECK}, \texttt{UNIQUE} hay \texttt{NOT NULL} trong \texttt{CREATE TABLE}.
+
+\subsubsection{Nhóm trigger 1: sản phẩm chỉ được gắn với danh mục lá}
+
+\textbf{Mô tả trigger:} danh mục có dạng cây (ví dụ Thời trang $\rightarrow$ Áo nam). Sản phẩm chỉ được nằm ở danh mục lá, để người mua lọc theo danh mục luôn ra đúng nhóm hàng. Ràng buộc có thể bị vi phạm từ hai phía, nên cần 4 trigger:
+
+\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.3296\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3047\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3557\linewidth-2\tabcolsep-1pt\relax}|}\hline
+\textbf{Trigger} & \textbf{Kích hoạt khi} & \textbf{Kiểm tra} \\\hline
+\endhead
+\texttt{trg\_product\_leaf\_bi} & \texttt{BEFORE INSERT ON PRODUCT} & Danh mục của sản phẩm mới tồn tại và không còn danh mục con \\\hline
+\texttt{trg\_product\_leaf\_bu} & \texttt{BEFORE UPDATE ON PRODUCT} khi \texttt{CategoryID} đổi & Danh mục mới là danh mục lá \\\hline
+\texttt{trg\_category\_leaf\_bi} & \texttt{BEFORE INSERT ON CATEGORY} (chạy sau \texttt{trg\_category\_bi}) & Danh mục cha không đang được sản phẩm nào sử dụng \\\hline
+\texttt{trg\_category\_leaf\_bu} & \texttt{BEFORE UPDATE ON CATEGORY} khi \texttt{ParentCategoryID} đổi & Danh mục cha mới không đang được sản phẩm nào sử dụng \\\hline
+\end{longtable}\endgroup\end{center}
+
+Phần kiểm tra dùng chung được tách thành 2 thủ tục phụ \texttt{chk\_product\_category\_leaf} và \texttt{chk\_category\_not\_used\_by\_product}. Vi phạm thì báo lỗi \texttt{SIGNAL SQLSTATE '45000'} và câu lệnh bị hủy.
+
+\textbf{Câu lệnh tạo các trigger} (file \texttt{TV4\_2.2.1\_trigger\_category\_leaf.sql}):
+
+\begin{lstlisting}
+USE shopee_db;
+DROP TRIGGER IF EXISTS trg_product_leaf_bi;
+DROP TRIGGER IF EXISTS trg_product_leaf_bu;
+DROP TRIGGER IF EXISTS trg_category_leaf_bi;
+DROP TRIGGER IF EXISTS trg_category_leaf_bu;
+DROP PROCEDURE IF EXISTS chk_product_category_leaf;
+DROP PROCEDURE IF EXISTS chk_category_not_used_by_product;
+
+DELIMITER $$
+
+CREATE PROCEDURE chk_product_category_leaf(IN p_category_id INT)
+BEGIN
+    DECLARE v_category_name VARCHAR(100) DEFAULT NULL;
+
+    SELECT CategoryName
+      INTO v_category_name
+      FROM CATEGORY
+     WHERE CategoryID = p_category_id;
+
+    IF v_category_name IS NULL THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Danh mục sản phẩm không tồn tại.';
+    END IF;
+
+    IF EXISTS (
+        SELECT 1
+          FROM CATEGORY
+         WHERE ParentCategoryID = p_category_id
+    ) THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Sản phẩm phải thuộc danh mục lá; danh mục đang chọn còn danh mục con.';
+    END IF;
+END$$
+
+-- Dùng chung cho INSERT CATEGORY (thêm danh mục con) và UPDATE CATEGORY
+-- (đổi danh mục cha), nên thông báo nói về danh mục cha được chọn.
+CREATE PROCEDURE chk_category_not_used_by_product(IN p_category_id INT)
+BEGIN
+    DECLARE v_msg VARCHAR(255);
+
+    IF EXISTS (
+        SELECT 1
+          FROM PRODUCT
+         WHERE CategoryID = p_category_id
+    ) THEN
+        SELECT CONCAT('Danh mục "', CategoryName, '" đang có sản phẩm nên không thể làm danh mục cha.')
+          INTO v_msg
+          FROM CATEGORY
+         WHERE CategoryID = p_category_id;
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = v_msg;
+    END IF;
+END$$
+
+CREATE TRIGGER trg_product_leaf_bi
+BEFORE INSERT ON PRODUCT
+FOR EACH ROW
+BEGIN
+    CALL chk_product_category_leaf(NEW.CategoryID);
+END$$
+
+CREATE TRIGGER trg_product_leaf_bu
+BEFORE UPDATE ON PRODUCT
+FOR EACH ROW
+BEGIN
+    IF NEW.CategoryID <> OLD.CategoryID THEN
+        CALL chk_product_category_leaf(NEW.CategoryID);
+    END IF;
+END$$
+
+CREATE TRIGGER trg_category_leaf_bi
+BEFORE INSERT ON CATEGORY
+FOR EACH ROW FOLLOWS trg_category_bi
+BEGIN
+    IF NEW.ParentCategoryID IS NOT NULL THEN
+        CALL chk_category_not_used_by_product(NEW.ParentCategoryID);
+    END IF;
+END$$
+
+CREATE TRIGGER trg_category_leaf_bu
+BEFORE UPDATE ON CATEGORY
+FOR EACH ROW FOLLOWS trg_category_bu
+BEGIN
+    IF NOT (NEW.ParentCategoryID <=> OLD.ParentCategoryID)
+       AND NEW.ParentCategoryID IS NOT NULL THEN
+        CALL chk_category_not_used_by_product(NEW.ParentCategoryID);
+    END IF;
+END$$
+
+DELIMITER ;
+\end{lstlisting}
+
+\textbf{Nhóm câu lệnh kiểm tra trigger} (file \texttt{TV4\_demo\_test\_2.2.1\_2.3.sql}, chạy với \texttt{--force}):
+
+\begin{lstlisting}
+START TRANSACTION;
+SET @tv4_leaf_category = 13;
+SET @tv4_shop = 1;
+
+-- Hợp lệ: thêm sản phẩm vào danh mục lá 13
+INSERT INTO PRODUCT (ShopID, CategoryID, ProductName, ProductStatus)
+VALUES (@tv4_shop, @tv4_leaf_category, 'TV4 demo danh mục lá', 'HIDDEN');
+SET @tv4_product = LAST_INSERT_ID();
+
+-- [LỖI] Danh mục 1 là danh mục cha, không được gán cho sản phẩm
+INSERT INTO PRODUCT (ShopID, CategoryID, ProductName, ProductStatus)
+VALUES (@tv4_shop, 1, 'TV4 demo danh mục cha', 'HIDDEN');
+
+-- [LỖI] Không thể chuyển sản phẩm sang danh mục cha
+UPDATE PRODUCT SET CategoryID = 1 WHERE ProductID = @tv4_product;
+
+-- [LỖI] Không thể tạo danh mục con dưới danh mục đang có sản phẩm
+INSERT INTO CATEGORY (CategoryName, ParentCategoryID)
+VALUES ('TV4 demo thêm con bị chặn', @tv4_leaf_category);
+
+-- Hợp lệ: tạo danh mục con dưới danh mục gốc
+INSERT INTO CATEGORY (CategoryName, ParentCategoryID)
+VALUES ('TV4 demo danh mục trung gian', 1);
+SET @tv4_category_to_update = LAST_INSERT_ID();
+
+-- [LỖI] Không thể đổi cha thành danh mục đang được sản phẩm sử dụng
+UPDATE CATEGORY SET ParentCategoryID = @tv4_leaf_category
+ WHERE CategoryID = @tv4_category_to_update;
+
+ROLLBACK;
+\end{lstlisting}
+
+\textbf{Kết quả mong đợi:}
+
+\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.3173\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3296\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3430\linewidth-2\tabcolsep-1pt\relax}|}\hline
+\textbf{Trường hợp} & \textbf{Trigger} & \textbf{Kết quả} \\\hline
+\endhead
+Thêm sản phẩm vào danh mục lá 13 & \texttt{trg\_product\_leaf\_bi} & Thành công \\\hline
+Thêm sản phẩm vào danh mục cha 1 & \texttt{trg\_product\_leaf\_bi} & \texttt{Sản phẩm phải thuộc danh mục lá; danh mục đang chọn còn danh mục con.} \\\hline
+Chuyển sản phẩm sang danh mục cha & \texttt{trg\_product\_leaf\_bu} & Cùng thông báo trên \\\hline
+Thêm danh mục con dưới danh mục 13 & \texttt{trg\_category\_leaf\_bi} & \texttt{Danh mục "Áo thun nam" đang có sản phẩm nên không thể làm danh mục cha.} \\\hline
+Thêm danh mục con dưới danh mục gốc 1 & \texttt{trg\_category\_leaf\_bi} & Thành công \\\hline
+Đổi cha của danh mục vừa tạo thành 13 & \texttt{trg\_category\_leaf\_bu} & Cùng thông báo trên \\\hline
+\end{longtable}\endgroup\end{center}
+
+\resultshot{2_2a_trigger_danh_muc_la}{Kết quả kiểm tra nhóm trigger danh mục lá}
+
+\subsubsection{Nhóm trigger 2: tính thuộc tính dẫn xuất \texttt{ORDER.TotalAmount}}
+
+\textbf{Mô tả trigger:} tổng tiền đơn hàng là thuộc tính dẫn xuất, luôn được tính tự động và không sửa tay được:
+
+\[
+\text{TotalAmount} = \sum \text{Subtotal} + \text{ShippingFeeAtOrder} - \text{AppliedDiscountAmount},\]\[\text{Subtotal} = \text{Quantity} \times \text{UnitPrice}
+\]
+
+\texttt{Subtotal} được tính trước bằng hàm \texttt{fn\_subtotal\_don\_hang}. Tổng tiền có thể thay đổi do 5 loại thao tác, mỗi loại có trigger riêng:
+
+\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.3042\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3341\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3517\linewidth-2\tabcolsep-1pt\relax}|}\hline
+\textbf{Trigger} & \textbf{Kích hoạt khi} & \textbf{Thao tác} \\\hline
+\endhead
+\texttt{trg\_total\_order\_bi} & \texttt{BEFORE INSERT ON ORDER} (sau \texttt{trg\_order\_bi}) & Đơn mới chưa có chi tiết: tổng = phí ship $-$ tiền giảm \\\hline
+\texttt{trg\_total\_order\_bu} & \texttt{BEFORE UPDATE ON ORDER} (sau \texttt{trg\_order\_bu}) & Tính lại khi đổi phí ship, tiền giảm, hoặc khi có người sửa tay \texttt{TotalAmount} \\\hline
+\texttt{trg\_total\_}\allowbreak\texttt{orderitem\_ai} & \texttt{AFTER INSERT ON ORDER\_ITEM} & Thêm sản phẩm vào đơn \\\hline
+\texttt{trg\_total\_}\allowbreak\texttt{orderitem\_au} & \texttt{AFTER UPDATE ON ORDER\_ITEM} khi \texttt{Quantity} đổi & Đổi số lượng \\\hline
+\texttt{trg\_total\_}\allowbreak\texttt{orderitem\_ad} & \texttt{AFTER DELETE ON ORDER\_ITEM} & Bỏ sản phẩm khỏi đơn \\\hline
+\end{longtable}\endgroup\end{center}
+
+\texttt{GREATEST(..., 0)} giữ tổng không âm trong lúc đơn còn PENDING và chưa thêm đủ sản phẩm. Đơn giá \texttt{UnitPrice} là giá lịch sử, nên người bán đổi giá sau khi đặt không làm đổi tổng tiền của đơn đã đặt.
+
+\textbf{Câu lệnh tạo các trigger} (file \texttt{TV2\_2.2.2\_trigger\_TotalAmount.sql}):
+
+\begin{lstlisting}
+USE shopee_db;
+DROP FUNCTION IF EXISTS fn_subtotal_don_hang;
+DROP TRIGGER  IF EXISTS trg_total_order_bi;
+DROP TRIGGER  IF EXISTS trg_total_order_bu;
+DROP TRIGGER  IF EXISTS trg_total_orderitem_ai;
+DROP TRIGGER  IF EXISTS trg_total_orderitem_au;
+DROP TRIGGER  IF EXISTS trg_total_orderitem_ad;
+
+DELIMITER $$
+
+-- Bước 1: tính thuộc tính dẫn xuất Subtotal của từng chi tiết rồi cộng lại
+CREATE FUNCTION fn_subtotal_don_hang(p_order_id INT)
+RETURNS DECIMAL(15,2)
+READS SQL DATA
+BEGIN
+    DECLARE v_tong DECIMAL(15,2);
+    SELECT IFNULL(SUM(Quantity * UnitPrice), 0) INTO v_tong
+      FROM ORDER_ITEM
+     WHERE OrderID = p_order_id;
+    RETURN v_tong;
+END$$
+
+-- Đơn mới chưa có chi tiết -> tiền hàng = 0
+CREATE TRIGGER trg_total_order_bi BEFORE INSERT ON `ORDER`
+FOR EACH ROW FOLLOWS trg_order_bi
+BEGIN
+    SET NEW.TotalAmount = GREATEST(NEW.ShippingFeeAtOrder - NEW.AppliedDiscountAmount, 0);
+END$$
+
+-- Mọi lần cập nhật đơn đều tính lại từ dữ liệu gốc;
+-- sửa tay TotalAmount bị ghi đè
+CREATE TRIGGER trg_total_order_bu BEFORE UPDATE ON `ORDER`
+FOR EACH ROW FOLLOWS trg_order_bu
+BEGIN
+    SET NEW.TotalAmount = GREATEST(fn_subtotal_don_hang(NEW.OrderID)
+                                   + NEW.ShippingFeeAtOrder - NEW.AppliedDiscountAmount, 0);
+END$$
+
+-- Thêm / sửa số lượng / xóa chi tiết -> cập nhật đơn
+CREATE TRIGGER trg_total_orderitem_ai AFTER INSERT ON ORDER_ITEM
+FOR EACH ROW
+BEGIN
+    UPDATE `ORDER`
+       SET TotalAmount = GREATEST(fn_subtotal_don_hang(NEW.OrderID)
+                                  + ShippingFeeAtOrder - AppliedDiscountAmount, 0)
+     WHERE OrderID = NEW.OrderID;
+END$$
+
+CREATE TRIGGER trg_total_orderitem_au AFTER UPDATE ON ORDER_ITEM
+FOR EACH ROW
+BEGIN
+    IF NEW.Quantity <> OLD.Quantity THEN
+        UPDATE `ORDER`
+           SET TotalAmount = GREATEST(fn_subtotal_don_hang(NEW.OrderID)
+                                      + ShippingFeeAtOrder - AppliedDiscountAmount, 0)
+         WHERE OrderID = NEW.OrderID;
+    END IF;
+END$$
+
+CREATE TRIGGER trg_total_orderitem_ad AFTER DELETE ON ORDER_ITEM
+FOR EACH ROW
+BEGIN
+    UPDATE `ORDER`
+       SET TotalAmount = GREATEST(fn_subtotal_don_hang(OLD.OrderID)
+                                  + ShippingFeeAtOrder - AppliedDiscountAmount, 0)
+     WHERE OrderID = OLD.OrderID;
+END$$
+
+DELIMITER ;
+
+-- Tính lại cho các đơn đã có sẵn (kích hoạt trg_total_order_bu cho từng đơn)
+UPDATE `ORDER` SET TotalAmount = 0 WHERE OrderID > 0;
+\end{lstlisting}
+
+\textbf{Nhóm câu lệnh kiểm tra trigger} (rút gọn từ \texttt{TV2\_demo\_test\_TotalAmount.sql}; sau mỗi bước chạy câu \texttt{SELECT TotalAmount ...} của đơn \texttt{@o} để xem tổng tiền):
+
+\begin{lstlisting}
+START TRANSACTION;
+-- 1. INSERT ORDER, phí ship 30.000
+INSERT INTO `ORDER` (BuyerID, ShopID, AddressID, VoucherID, Note,
+                     RecipientName, Phone, DetailAddress, Ward, Province,
+                     AppliedDiscountAmount, ShippingFeeAtOrder)
+VALUES (1, 1, 1, NULL, 'Demo trigger TotalAmount',
+        '-', '0000000000', '-', '-', '-', 0, 30000);
+SET @o = LAST_INSERT_ID();
+-- 2. Thêm 2 áo trắng M x 129.000
+INSERT INTO ORDER_ITEM (OrderID, ItemID, ProductID, VariantID, Quantity, UnitPrice)
+VALUES (@o, 0, 1, 1, 2, 0);
+-- 3. Thêm 1 váy hồng S 259.000
+INSERT INTO ORDER_ITEM (OrderID, ItemID, ProductID, VariantID, Quantity, UnitPrice)
+VALUES (@o, 0, 2, 1, 1, 0);
+-- 4. Tăng số lượng áo 2 -> 3
+UPDATE ORDER_ITEM SET Quantity = 3 WHERE OrderID = @o AND ItemID = 1;
+-- 5. Bỏ váy
+DELETE FROM ORDER_ITEM WHERE OrderID = @o AND ItemID = 2;
+-- 6. Đổi phí ship 30.000 -> 15.000
+UPDATE `ORDER` SET ShippingFeeAtOrder = 15000 WHERE OrderID = @o;
+-- 7. Áp voucher GIAM10, giảm 38.700
+SET @v = (SELECT VoucherID FROM VOUCHER WHERE Code = 'GIAM10');
+UPDATE `ORDER` SET VoucherID = @v, AppliedDiscountAmount = 38700 WHERE OrderID = @o;
+-- 8. Cố tình sửa tay tổng tiền
+UPDATE `ORDER` SET TotalAmount = 1 WHERE OrderID = @o;
+-- 9. Người bán tăng giá áo sau khi đặt
+UPDATE PRODUCT_VARIANT SET Price = 150000 WHERE ProductID = 1 AND VariantID = 1;
+ROLLBACK;
+\end{lstlisting}
+
+\textbf{Kết quả mong đợi:}
+
+\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1008\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3386\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3042\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2464\linewidth-2\tabcolsep-1pt\relax}|}\hline
+\textbf{Bước} & \textbf{Thao tác} & \textbf{Trigger} & \textbf{Total\allowbreak Amount (đ)} \\\hline
+\endhead
+1 & Tạo đơn, ship 30.000 & \texttt{trg\_total\_order\_bi} & 30.000 \\\hline
+2 & + 2 × 129.000 & \texttt{trg\_total\_}\allowbreak\texttt{orderitem\_ai} & 288.000 \\\hline
+3 & + 1 × 259.000 & \texttt{trg\_total\_}\allowbreak\texttt{orderitem\_ai} & 547.000 \\\hline
+4 & Số lượng áo 2 $\rightarrow$ 3 & \texttt{trg\_total\_}\allowbreak\texttt{orderitem\_au} & 676.000 \\\hline
+5 & Bỏ váy & \texttt{trg\_total\_}\allowbreak\texttt{orderitem\_ad} & 417.000 \\\hline
+6 & Ship 30.000 $\rightarrow$ 15.000 & \texttt{trg\_total\_order\_bu} & 402.000 \\\hline
+7 & Giảm 38.700 (voucher 10\%) & \texttt{trg\_total\_order\_bu} & 363.300 \\\hline
+8 & Sửa tay TotalAmount = 1 & \texttt{trg\_total\_order\_bu} & 363.300 (bị tính lại) \\\hline
+9 & Tăng giá áo sau khi đặt & (không đổi) & 363.300 \\\hline
+\end{longtable}\endgroup\end{center}
+
+\resultshot{2_2b_trigger_totalamount_p1}{Kết quả kiểm tra nhóm trigger tính \texttt{TotalAmount} (bước 1--4)}
+
+\resultshot{2_2b_trigger_totalamount_p2}{Kết quả kiểm tra nhóm trigger tính \texttt{TotalAmount} (bước 5--8)}
+
+\subsection{Thủ tục}
+
+Hai thủ tục chỉ đọc dữ liệu (\texttt{SELECT}), phục vụ màn hình danh sách và báo cáo của ứng dụng (file \texttt{TV4\_2.3\_thu\_tuc\_truy\_van.sql}).
+
+\begin{lstlisting}
+USE shopee_db;
+DROP PROCEDURE IF EXISTS sp_tim_kiem_san_pham;
+DROP PROCEDURE IF EXISTS sp_thong_ke_ton_kho;
+\end{lstlisting}
+
+\subsubsection{Thủ tục 1: \texttt{sp\_tim\_kiem\_san\_pham}}
+
+\textbf{Mô tả thủ tục:} tìm sản phẩm theo từ khóa, cửa hàng, danh mục và trạng thái. Người mua dùng để tìm hàng đang bán; người bán xem sản phẩm của shop mình; quản trị viên kiểm duyệt toàn sàn. Thủ tục kết nối \texttt{PRODUCT}, \texttt{SHOP}, \texttt{CATEGORY} với bảng con tổng hợp từ \texttt{PRODUCT\_VARIANT} (số phân loại, giá thấp nhất, giá cao nhất, tổng tồn kho). Tham số để NULL nghĩa là không lọc theo tiêu chí đó. Kết quả sắp xếp sản phẩm mới đăng lên trước.
+
+\textbf{Input:} \texttt{p\_keyword} (tìm trong tên và mô tả), \texttt{p\_shop\_id}, \texttt{p\_category\_id}, \texttt{p\_product\_status}; tham số nào cũng có thể NULL.
+
+\textbf{Output:} danh sách sản phẩm gồm mã, cửa hàng, danh mục, tên, mô tả, ngày đăng, trạng thái, \texttt{VariantCount}, \texttt{MinPrice}, \texttt{MaxPrice}, \texttt{TotalStock}.
+
+\textbf{Câu lệnh tạo thủ tục:}
+
+\begin{lstlisting}
+DELIMITER $$
+CREATE PROCEDURE sp_tim_kiem_san_pham(
+    IN p_keyword        VARCHAR(200),
+    IN p_shop_id        INT,
+    IN p_category_id    INT,
+    IN p_product_status VARCHAR(20)
+)
+BEGIN
+    SELECT p.ProductID,
+           p.ShopID,
+           s.ShopName,
+           s.ShopStatus,
+           p.CategoryID,
+           c.CategoryName,
+           p.ProductName,
+           p.Description,
+           p.PostedDate,
+           p.ProductStatus,
+           IFNULL(v.VariantCount, 0) AS VariantCount,
+           v.MinPrice,
+           v.MaxPrice,
+           IFNULL(v.TotalStock, 0) AS TotalStock
+      FROM PRODUCT p
+      JOIN SHOP s ON s.ShopID = p.ShopID
+      JOIN CATEGORY c ON c.CategoryID = p.CategoryID
+      LEFT JOIN (
+            SELECT ProductID,
+                   COUNT(*) AS VariantCount,
+                   MIN(Price) AS MinPrice,
+                   MAX(Price) AS MaxPrice,
+                   SUM(StockQuantity) AS TotalStock
+              FROM PRODUCT_VARIANT
+             GROUP BY ProductID
+      ) v ON v.ProductID = p.ProductID
+     WHERE (p_keyword IS NULL OR TRIM(p_keyword) = ''
+            OR p.ProductName LIKE CONCAT('%', TRIM(p_keyword), '%')
+            OR IFNULL(p.Description, '') LIKE CONCAT('%', TRIM(p_keyword), '%'))
+       AND (p_shop_id IS NULL OR p.ShopID = p_shop_id)
+       AND (p_category_id IS NULL OR p.CategoryID = p_category_id)
+       AND (p_product_status IS NULL OR p.ProductStatus = p_product_status)
+     ORDER BY p.PostedDate DESC, p.ProductID DESC;
+END$$
+DELIMITER ;
+\end{lstlisting}
+
+\textbf{Nhóm câu lệnh thực thi thủ tục mẫu:}
+
+\begin{lstlisting}
+-- Sản phẩm đang bán của cửa hàng 1
+CALL sp_tim_kiem_san_pham(NULL, 1, NULL, 'ACTIVE');
+-- Tìm theo từ khóa trên toàn sàn
+CALL sp_tim_kiem_san_pham('tai nghe', NULL, NULL, NULL);
+\end{lstlisting}
+
+\textbf{Kết quả} của câu đầu trên dữ liệu mẫu: 2 sản phẩm của shop Lan Fashion.
+
+\begin{center}\begingroup\footnotesize\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1337\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1756\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1414\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1414\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1261\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1303\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1414\linewidth-2\tabcolsep-1pt\relax}|}\hline
+\textbf{Product\allowbreak ID} & \textbf{Product\allowbreak Name} & \textbf{Category\allowbreak Name} & \textbf{Variant\allowbreak Count} & \textbf{Min\allowbreak Price (đ)} & \textbf{Max\allowbreak Price (đ)} & \textbf{Total\allowbreak Stock} \\\hline
+\endhead
+2 & Váy hoa nhí dáng xòe & Váy nữ & 2 & 259.000 & 259.000 & 35 \\\hline
+1 & Áo thun nam cotton basic & Áo thun nam & 3 & 129.000 & 135.000 & 90 \\\hline
+\end{longtable}\endgroup\end{center}
+
+\resultshot[\dimexpr\paperwidth-2.5cm\relax]{2_3a_sp_tim_kiem_san_pham}{Kết quả thực thi thủ tục \texttt{sp\_tim\_kiem\_san\_pham}}
+
+\subsubsection{Thủ tục 2: \texttt{sp\_thong\_ke\_ton\_kho}}
+
+\textbf{Mô tả thủ tục:} thống kê hàng hóa theo từng cặp cửa hàng -- danh mục: số sản phẩm, số phân loại, tổng tồn kho, giá trung bình của phân loại. Người bán dùng để xem tồn kho của shop; quản trị viên xem toàn sàn. Thủ tục dùng \texttt{GROUP BY} để gom nhóm, \texttt{HAVING} để chỉ giữ các nhóm đạt ngưỡng số sản phẩm và tồn kho tối thiểu, sắp xếp theo tên cửa hàng rồi tên danh mục.
+
+\textbf{Input:} \texttt{p\_shop\_id} (NULL = mọi cửa hàng), \texttt{p\_product\_status} (NULL = mọi trạng thái), \texttt{p\_min\_product\_count}, \texttt{p\_min\_total\_stock} (ngưỡng lọc sau khi gom nhóm; NULL = 0).
+
+\textbf{Output:} mỗi dòng là một cặp cửa hàng -- danh mục với \texttt{ProductCount}, \texttt{VariantCount}, \texttt{TotalStock}, \texttt{AverageVariantPrice}.
+
+\textbf{Câu lệnh tạo thủ tục:}
+
+\begin{lstlisting}
+DELIMITER $$
+CREATE PROCEDURE sp_thong_ke_ton_kho(
+    IN p_shop_id            INT,
+    IN p_product_status     VARCHAR(20),
+    IN p_min_product_count  INT,
+    IN p_min_total_stock    INT
+)
+BEGIN
+    SELECT s.ShopID,
+           s.ShopName,
+           c.CategoryID,
+           c.CategoryName,
+           COUNT(DISTINCT p.ProductID) AS ProductCount,
+           COUNT(v.VariantID) AS VariantCount,
+           IFNULL(SUM(v.StockQuantity), 0) AS TotalStock,
+           AVG(v.Price) AS AverageVariantPrice
+      FROM SHOP s
+      JOIN PRODUCT p ON p.ShopID = s.ShopID
+      JOIN CATEGORY c ON c.CategoryID = p.CategoryID
+      LEFT JOIN PRODUCT_VARIANT v ON v.ProductID = p.ProductID
+     WHERE (p_shop_id IS NULL OR s.ShopID = p_shop_id)
+       AND (p_product_status IS NULL OR p.ProductStatus = p_product_status)
+     GROUP BY s.ShopID, s.ShopName, c.CategoryID, c.CategoryName
+    HAVING COUNT(DISTINCT p.ProductID) >= IFNULL(p_min_product_count, 0)
+       AND IFNULL(SUM(v.StockQuantity), 0) >= IFNULL(p_min_total_stock, 0)
+     ORDER BY s.ShopName, c.CategoryName;
+END$$
+DELIMITER ;
+\end{lstlisting}
+
+\textbf{Nhóm câu lệnh thực thi thủ tục mẫu:}
+
+\begin{lstlisting}
+-- Toàn sàn, sản phẩm ACTIVE, nhóm có ít nhất 1 sản phẩm
+CALL sp_thong_ke_ton_kho(NULL, 'ACTIVE', 1, 0);
+-- Chỉ các nhóm có tổng tồn kho từ 100 trở lên
+CALL sp_thong_ke_ton_kho(NULL, 'ACTIVE', 1, 100);
+\end{lstlisting}
+
+\textbf{Kết quả} của câu đầu trên dữ liệu mẫu (trích):
+
+\begin{center}\begingroup\footnotesize\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1630\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1850\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1650\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1650\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1463\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1657\linewidth-2\tabcolsep-1pt\relax}|}\hline
+\textbf{Shop\allowbreak Name} & \textbf{Category\allowbreak Name} & \textbf{Product\allowbreak Count} & \textbf{Variant\allowbreak Count} & \textbf{Total\allowbreak Stock} & \textbf{Average\allowbreak Variant\allowbreak Price (đ)} \\\hline
+\endhead
+Khang Tech & Sạc \& Cáp & 1 & 1 & 200 & 59.000 \\\hline
+Khang Tech & Tai nghe & 1 & 2 & 55 & 450.000 \\\hline
+Lan Fashion & Áo thun nam & 1 & 3 & 90 & 131.000 \\\hline
+Lan Fashion & Váy nữ & 1 & 2 & 35 & 259.000 \\\hline
+Linh Beauty & Chăm sóc da & 2 & 2 & 140 & 142.000 \\\hline
+Nam Sport & Giày thể thao & 1 & 2 & 18 & 890.000 \\\hline
+Oanh Books & Sách kỹ năng & 2 & 2 & 172 & 99.000 \\\hline
+\end{longtable}\endgroup\end{center}
+
+\resultshot{2_3b_sp_thong_ke_ton_kho}{Kết quả thực thi thủ tục \texttt{sp\_thong\_ke\_ton\_kho}}
+
+\subsection{Hàm}
+
+Hai hàm chỉ đọc dữ liệu, không sửa CSDL. Cả hai dùng \texttt{CURSOR} duyệt từng dòng với \texttt{LOOP}, \texttt{FETCH}, \texttt{IF}, và kiểm tra đầu vào bằng \texttt{SIGNAL SQLSTATE '45000'} (file \texttt{TV5\_2.4\_ham\_doanh\_thu\_nhap\_hang.sql}).
+
+\begin{lstlisting}
+USE shopee_db;
+DROP FUNCTION IF EXISTS fn_doanh_thu_shop;
+DROP FUNCTION IF EXISTS fn_so_luong_can_nhap;
+\end{lstlisting}
+
+\subsubsection{Hàm 1: \texttt{fn\_doanh\_thu\_shop}}
+
+\textbf{Mô tả hàm:} tính doanh thu hàng hóa của một cửa hàng trong khoảng ngày đặt hàng, dùng cho trang báo cáo doanh thu của người bán và quản trị viên. Chỉ tính đơn \texttt{COMPLETED}; không cộng phí vận chuyển. Cursor đọc mỗi đơn một dòng (tiền hàng theo đơn giá lịch sử, tiền giảm), nên voucher chỉ bị trừ một lần cho mỗi đơn:
+
+\[
+\text{DoanhThu} = \sum_{\text{đơn COMPLETED}} \left( \sum \text{Quantity} \times \text{UnitPrice} - \text{AppliedDiscountAmount} \right)
+\]
+
+\textbf{Input:} \texttt{p\_shop\_id} (mã cửa hàng), \texttt{p\_tu\_ngay}, \texttt{p\_den\_ngay} (khoảng ngày đặt hàng, tính cả hai đầu).
+
+\textbf{Output:} \texttt{DECIMAL(38,2)} -- doanh thu sau voucher; trả 0 nếu không có đơn phù hợp. Báo lỗi nếu mã cửa hàng không dương, cửa hàng không tồn tại, thiếu ngày, ngày không hợp lệ hoặc từ ngày sau đến ngày.
+
+\textbf{Câu lệnh hàm:}
+
+\begin{lstlisting}
+DELIMITER $$
+-- Doanh thu hang hoa sau voucher, khong gom phi van chuyen.
+-- Loc theo ngay DAT hang (OrderDate), chi don hien co trang thai COMPLETED.
+CREATE FUNCTION fn_doanh_thu_shop(
+    p_shop_id INT, p_tu_ngay DATE, p_den_ngay DATE
+) RETURNS DECIMAL(38,2)
+NOT DETERMINISTIC
+READS SQL DATA
+SQL SECURITY INVOKER
+BEGIN
+    DECLARE v_done BOOLEAN DEFAULT FALSE;
+    DECLARE v_tien_hang DECIMAL(38,2);
+    DECLARE v_giam_gia DECIMAL(15,2);
+    DECLARE v_tong DECIMAL(38,2) DEFAULT 0;
+    -- Moi dong cursor la MOT don: voucher chi tru mot lan, khong lap theo item.
+    DECLARE cur_orders CURSOR FOR
+        SELECT COALESCE(SUM(oi.Quantity * oi.UnitPrice), 0), o.AppliedDiscountAmount
+        FROM `ORDER` o
+        LEFT JOIN ORDER_ITEM oi ON oi.OrderID = o.OrderID
+        WHERE o.ShopID = p_shop_id AND o.OrderStatus = 'COMPLETED'
+          AND DATE(o.OrderDate) BETWEEN p_tu_ngay AND p_den_ngay
+        GROUP BY o.OrderID, o.AppliedDiscountAmount;
+    DECLARE CONTINUE HANDLER FOR NOT FOUND SET v_done = TRUE;
+
+    IF p_shop_id IS NULL OR p_shop_id <= 0 THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Mã cửa hàng phải là số nguyên dương.';
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM SHOP WHERE ShopID = p_shop_id) THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Cửa hàng không tồn tại.';
+    END IF;
+    IF p_tu_ngay IS NULL OR p_den_ngay IS NULL OR YEAR(p_tu_ngay) < 1000
+       OR YEAR(p_den_ngay) < 1000 OR MONTH(p_tu_ngay) = 0 OR MONTH(p_den_ngay) = 0
+       OR DAY(p_tu_ngay) = 0 OR DAY(p_den_ngay) = 0 THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Phải cung cấp đủ hai ngày hợp lệ.';
+    END IF;
+    IF p_tu_ngay > p_den_ngay THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Từ ngày không được sau đến ngày.';
+    END IF;
+
+    OPEN cur_orders;
+    read_orders: LOOP
+        FETCH cur_orders INTO v_tien_hang, v_giam_gia;
+        IF v_done THEN LEAVE read_orders; END IF;
+        SET v_tong = v_tong + v_tien_hang - v_giam_gia;
+    END LOOP;
+    CLOSE cur_orders;
+    RETURN v_tong;
+END$$
+DELIMITER ;
+\end{lstlisting}
+
+\textbf{Nhóm câu lệnh thực thi hàm:}
+
+\begin{lstlisting}
+-- Doanh thu từng cửa hàng từ 01/10 đến 30/11/2026
+SELECT ShopID, ShopName, fn_doanh_thu_shop(ShopID, '2026-10-01', '2026-11-30') AS Revenue
+  FROM SHOP ORDER BY ShopID;
+SELECT fn_doanh_thu_shop(2, '2026-10-12', '2026-10-12') AS actual, 504000 AS expected;
+SELECT fn_doanh_thu_shop(2, '2026-11-01', '2026-11-30') AS actual, 0 AS expected;
+-- Lỗi: từ ngày sau đến ngày
+SELECT fn_doanh_thu_shop(1, '2026-11-30', '2026-10-01');
+\end{lstlisting}
+
+\textbf{Kết quả} (đã chạy trên dữ liệu mẫu):
+
+\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1839\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2857\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.5204\linewidth-2\tabcolsep-1pt\relax}|}\hline
+\textbf{Cửa hàng} & \textbf{Doanh thu 01/10--30/11/2026 (đ)} & \textbf{Cách tính} \\\hline
+\endhead
+1 Lan Fashion & 646.000 & Đơn 1 và 7: 387.000 + 259.000; đơn 10 PENDING không tính \\\hline
+2 Khang Tech & 504.000 & Đơn 2: 450.000 + 2 × 55.000 $-$ 56.000 \\\hline
+3 Linh Beauty & 358.000 & Đơn 9: 2 × 179.000; đơn 3 SHIPPING không tính \\\hline
+4 Nam Sport & 800.000 & Đơn 4: 850.000 $-$ 50.000 \\\hline
+5 Oanh Books & 0 & Chỉ có đơn CANCELLED và SHIPPING \\\hline
+\end{longtable}\endgroup\end{center}
+
+Câu lỗi báo \texttt{Từ ngày không được sau đến ngày.}
+
+\resultshot{2_4a_fn_tv5_doanh_thu_shop}{Kết quả thực thi hàm \texttt{fn\_doanh\_thu\_shop}}
+
+\subsubsection{Hàm 2: \texttt{fn\_so\_luong\_can\_nhap}}
+
+\textbf{Mô tả hàm:} đề xuất số lượng cần nhập thêm cho một sản phẩm để mỗi phân loại đạt mức tồn mục tiêu, dùng cho trang kế hoạch nhập hàng. Cursor duyệt từng phân loại; \texttt{IF} chỉ cộng phần thiếu, không bù chéo giữa các màu, size:
+
+\[
+\text{CanNhap} = \sum_{\text{phân loại}} \max(0,\ \text{MucTieu} - \text{StockQuantity})
+\]
+
+\textbf{Input:} \texttt{p\_product\_id} (mã sản phẩm), \texttt{p\_muc\_ton\_muc\_tieu} (mức tồn mục tiêu cho mỗi phân loại, số nguyên không âm).
+
+\textbf{Output:} \texttt{BIGINT} -- tổng số lượng cần nhập. Sản phẩm chưa có phân loại trả 0. Báo lỗi nếu mã sản phẩm không dương, sản phẩm không tồn tại, hoặc mức mục tiêu âm/NULL.
+
+\textbf{Câu lệnh hàm:}
+
+\begin{lstlisting}
+DELIMITER $$
+-- Muc ton muc tieu ap dung CHO TUNG phan loai, khong phai tong san pham.
+CREATE FUNCTION fn_so_luong_can_nhap(
+    p_product_id INT, p_muc_ton_muc_tieu INT
+) RETURNS BIGINT
+NOT DETERMINISTIC
+READS SQL DATA
+SQL SECURITY INVOKER
+BEGIN
+    DECLARE v_done BOOLEAN DEFAULT FALSE;
+    DECLARE v_stock INT;
+    DECLARE v_total BIGINT DEFAULT 0;
+    DECLARE cur_variants CURSOR FOR
+        SELECT StockQuantity FROM PRODUCT_VARIANT WHERE ProductID = p_product_id;
+    DECLARE CONTINUE HANDLER FOR NOT FOUND SET v_done = TRUE;
+
+    IF p_product_id IS NULL OR p_product_id <= 0 THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Mã sản phẩm phải là số nguyên dương.';
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM PRODUCT WHERE ProductID = p_product_id) THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Sản phẩm không tồn tại.';
+    END IF;
+    IF p_muc_ton_muc_tieu IS NULL OR p_muc_ton_muc_tieu < 0 THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Mức tồn mục tiêu phải là số nguyên không âm.';
+    END IF;
+
+    OPEN cur_variants;
+    read_variants: LOOP
+        FETCH cur_variants INTO v_stock;
+        IF v_done THEN LEAVE read_variants; END IF;
+        IF v_stock < p_muc_ton_muc_tieu THEN
+            SET v_total = v_total + (p_muc_ton_muc_tieu - v_stock);
+        END IF;
+    END LOOP;
+    CLOSE cur_variants;
+    RETURN v_total;
+END$$
+DELIMITER ;
+\end{lstlisting}
+
+\textbf{Nhóm câu lệnh thực thi hàm:}
+
+\begin{lstlisting}
+-- Tồn kho từng phân loại của sản phẩm 1 và phần thiếu so với mục tiêu 45
+SELECT VariantID, Color, Size, StockQuantity, GREATEST(0, 45 - StockQuantity) AS Need
+  FROM PRODUCT_VARIANT WHERE ProductID = 1 ORDER BY VariantID;
+SELECT fn_so_luong_can_nhap(1, 45) AS actual, 50 AS expected;
+SELECT fn_so_luong_can_nhap(3, 40) AS actual, 25 AS expected;
+SELECT fn_so_luong_can_nhap(1, 0)  AS actual, 0  AS expected;
+-- Lỗi: mức mục tiêu âm
+SELECT fn_so_luong_can_nhap(1, -1);
+\end{lstlisting}
+
+\textbf{Kết quả} (đã chạy trên dữ liệu mẫu):
+
+\begin{center}\begingroup\small\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1776\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3610\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2176\linewidth-2\tabcolsep-1pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2337\linewidth-2\tabcolsep-1pt\relax}|}\hline
+\textbf{Sản phẩm} & \textbf{Mục tiêu mỗi phân loại} & \textbf{Tồn hiện tại} & \textbf{Cần nhập} \\\hline
+\endhead
+1 & 45 & 50, 40, 0 & 50 (= 0 + 5 + 45) \\\hline
+3 & 40 & 30, 25 & 25 (= 10 + 15) \\\hline
+1 & 0 & 50, 40, 0 & 0 \\\hline
+\end{longtable}\endgroup\end{center}
+
+Câu lỗi báo \texttt{Mức tồn mục tiêu phải là số nguyên không âm.}
+
+\resultshot{2_4b_fn_tv5_so_luong_can_nhap}{Kết quả thực thi hàm \texttt{fn\_so\_luong\_can\_nhap}}
+
+\clearpage
+
+\section{Ứng dụng kết nối với CSDL}
+
+Ứng dụng web viết bằng Node.js + Express, giao diện EJS, kết nối MySQL qua thư viện \texttt{mysql2}, sử dụng truy vấn tham số hóa với dấu \texttt{?} làm ký hiệu giữ chỗ cho giá trị đầu vào. Có 3 kênh: người mua, người bán và quản trị. Mọi thao tác thêm/sửa/xóa sản phẩm và mọi báo cáo đều gọi thủ tục, hàm, trigger của CSDL. Lỗi nghiệp vụ hiển thị đúng nguyên văn thông báo \texttt{SIGNAL} của MySQL. Vai trò của tài khoản xác định bằng việc \texttt{UserID} có trong bảng \texttt{BUYER}, \texttt{SELLER} hay \texttt{ADMIN}; mật khẩu được băm bằng bcrypt.
+
+\textbf{Màn hình 1 -- Đăng nhập, đăng ký, chọn kênh} (\texttt{/login}, \texttt{/register}, \texttt{/chon-kenh}): đăng nhập bằng email hoặc số điện thoại; đăng ký tài khoản người mua hoặc người bán. Tài khoản giữ nhiều vai trò (ví dụ vừa mua vừa bán) được chọn kênh sau khi đăng nhập.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{images/image1.png}
+\caption{Đăng nhập}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{images/image2.png}
+\caption{Đăng ký tài khoản}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{images/image3.png}
+\caption{Chọn kênh (tài khoản vừa mua vừa bán)}
+\end{figure}
+
+\textbf{Màn hình 2 -- Người mua: tìm sản phẩm} (\texttt{/buyer}): tìm theo từ khóa, danh mục; chỉ hiện sản phẩm \texttt{ACTIVE} của cửa hàng đang hoạt động. Gọi \texttt{sp\_tim\_kiem\_san\_pham}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{images/image4.png}
+\caption{Tìm sản phẩm với từ khóa ''áo''}
+\end{figure}
+
+\textbf{Màn hình 3 -- Người mua: chi tiết sản phẩm và giỏ hàng} (\texttt{/buyer/san-pham/:id}, \texttt{/buyer/gio-hang}): xem các phân loại (màu, size, giá, tồn kho), thêm vào giỏ, sửa số lượng, bỏ khỏi giỏ (bảng \texttt{CART}, \texttt{CART\_ITEM}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{images/image5.png}
+\caption{Chi tiết sản phẩm}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{images/image6.png}
+\caption{Giỏ hàng}
+\end{figure}
+
+\textbf{Màn hình 4 -- Người mua: thanh toán} (\texttt{/buyer/thanh-toan}): chọn địa chỉ, voucher, phương thức thanh toán (COD, ví, chuyển khoản). Mỗi cửa hàng tạo 1 đơn. Trigger 1.1 sao lưu địa chỉ, kiểm tra voucher, lấy đơn giá, trừ tồn kho; trigger 2.2 tính \texttt{TotalAmount}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{images/image7.png}
+\caption{Thanh toán: 2 cửa hàng tạo 2 đơn}
+\end{figure}
+
+\textbf{Màn hình 5 -- Người mua: đơn mua và sổ địa chỉ} (\texttt{/buyer/don-mua}, \texttt{/buyer/dia-chi}): xem trạng thái đơn, hủy đơn (trigger hoàn kho), xác nhận đã nhận hàng; thêm địa chỉ và đặt địa chỉ mặc định.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{images/image8.png}
+\caption{Đơn mua}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{images/image9.png}
+\caption{Sổ địa chỉ}
+\end{figure}
+
+\textbf{Màn hình 6 -- Người bán: mở cửa hàng} (\texttt{/seller/cua-hang}): chỉ người bán đã xác minh mới mở được cửa hàng (trigger \texttt{trg\_shop\_bi}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{images/image10.png}
+\caption{Người bán chưa xác minh chưa mở được cửa hàng}
+\end{figure}
+
+\textbf{Màn hình 7 -- Người bán: quản lý sản phẩm} (\texttt{/seller}): thêm, sửa, xóa sản phẩm của shop mình bằng \texttt{sp\_product\_them}, \texttt{sp\_product\_sua}, \texttt{sp\_product\_xoa}; chọn danh mục không phải lá bị trigger câu 2.2 chặn. Mã cửa hàng luôn lấy từ tài khoản đăng nhập, nên người bán không thao tác được trên sản phẩm của shop khác.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{images/image11.png}
+\caption{Quản lý sản phẩm của shop Khang Tech}
+\end{figure}
+
+\textbf{Màn hình 8 -- Người bán: tìm kiếm và thống kê tồn kho} (\texttt{/seller/tim-kiem}, \texttt{/seller/thong-ke}): gọi \texttt{sp\_tim\_kiem\_san\_pham} và \texttt{sp\_thong\_ke\_ton\_kho} cho shop của mình.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{images/image12.png}
+\caption{Tìm kiếm sản phẩm của cửa hàng}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{images/image13.png}
+\caption{Thống kê tồn kho theo danh mục}
+\end{figure}
+
+\textbf{Màn hình 9 -- Người bán: xử lý đơn hàng} (\texttt{/seller/don-hang}): xác nhận $\rightarrow$ giao vận chuyển $\rightarrow$ đã giao (thu COD) hoặc hủy; trigger \texttt{trg\_order\_bu} chặn lùi trạng thái và hủy khi đang giao.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{images/image14.png}
+\caption{Đơn hàng của cửa hàng}
+\end{figure}
+
+\textbf{Màn hình 10 -- Doanh thu và kế hoạch nhập hàng} (\texttt{/seller/ke-hoach}, \texttt{/admin/ke-hoach}): nhập khoảng ngày để tính doanh thu (\texttt{fn\_doanh\_thu\_shop}); chọn sản phẩm và mức tồn mục tiêu để tính số lượng cần nhập (\texttt{fn\_so\_luong\_can\_nhap}). Người bán chỉ xem shop của mình; quản trị viên chọn shop bất kỳ.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{images/image15.png}
+\caption{Người bán tính doanh thu (fn\_doanh\_thu\_shop)}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{images/image16.png}
+\caption{Người bán tính số lượng cần nhập (fn\_so\_luong\_can\_nhap): sản phẩm 3, mục tiêu 40 $\rightarrow$ 25}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{images/image17.png}
+\caption{Quản trị viên xem doanh thu của shop bất kỳ}
+\end{figure}
+
+\textbf{Màn hình 11 -- Quản trị: kiểm duyệt sản phẩm và thống kê} (\texttt{/admin}, \texttt{/admin/thong-ke}): xem sản phẩm toàn sàn, gỡ sản phẩm vi phạm (chuyển \texttt{BANNED} bằng \texttt{sp\_product\_sua}); thống kê tồn kho toàn sàn.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{images/image18.png}
+\caption{Kiểm duyệt sản phẩm toàn sàn}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{images/image19.png}
+\caption{Thống kê tồn kho toàn sàn}
+\end{figure}
+
+\textbf{Màn hình 12 -- Quản trị: duyệt người bán} (\texttt{/admin/nguoi-ban}): chuyển người bán từ \texttt{PENDING} sang \texttt{VERIFIED} hoặc \texttt{REJECTED}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.6\textheight,keepaspectratio]{images/image20.png}
+\caption{Duyệt người bán}
+\end{figure}
+
+\clearpage
+
+\section{Thiết kế ERD cập nhật mới nhất}
+
+ERD gồm lớp cha USER chuyên biệt hóa toàn phần thành ADMIN, BUYER, SELLER, các thực thể yếu PRODUCT\_VARIANT và ORDER\_ITEM, quan hệ đệ quy SUBCATEGORY\_OF trên CATEGORY. Các thuộc tính dẫn xuất (nét đứt) là \texttt{TotalAmount} của ORDER, \texttt{Subtotal} của ORDER\_ITEM và \texttt{RemainingUsage} của VOUCHER.
+
+\clearpage
+\vspace*{\fill}
+\begin{figure}[H]
+\centering
+\makebox[\textwidth][c]{\includegraphics[width=0.88\paperwidth,height=0.82\textheight,keepaspectratio]{images/image21.png}}
+\caption{ERD tổng thể (cập nhật mới nhất)}
+\end{figure}
+\vspace*{\fill}
+\clearpage
+
+
+\section{Kết luận và lời cảm ơn}
+
+\subsection{Kết luận}
+
+Trên cơ sở lược đồ quan hệ của BTL1, nhóm đã hiện thực cơ sở dữ liệu \texttt{shopee\_db} gồm 19 bảng trên MySQL 8, khai báo đầy đủ khóa chính, khóa ngoại, \texttt{UNIQUE}, \texttt{CHECK} và dùng trigger cho các ràng buộc ngữ nghĩa còn lại. Nhóm cũng xây dựng dữ liệu mẫu, các thủ tục thêm/sửa/xóa sản phẩm, hai nhóm trigger, hai thủ tục truy vấn và hai hàm tính toán, đồng thời phát triển ứng dụng web kết nối trực tiếp với CSDL để minh họa các chức năng này cho người mua, người bán và quản trị viên.
+
+\subsection{Lời cảm ơn}
+
+Chúng em xin chân thành cảm ơn thầy Dương Huỳnh Anh Đức đã tạo điều kiện thuận lợi cho nhóm thực hiện bài tập lớn này. Quá trình thực hiện không chỉ giúp chúng em tích lũy thêm kiến thức chuyên môn mà còn là cơ hội để rèn luyện kỹ năng giao tiếp và làm việc nhóm. Dù đã đầu tư nhiều tâm huyết, bài làm chắc chắn khó tránh khỏi những thiếu sót. Kính mong nhận được sự chỉ bảo, góp ý từ thầy và các bạn để đề tài của nhóm được hoàn thiện hơn.
+
+\end{document}

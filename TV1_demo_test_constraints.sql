@@ -1,6 +1,26 @@
 -- Active: 1795604678545@@127.0.0.1@3306@shopee_db
+-- Demo câu 1.1: kiểm tra ràng buộc và trigger của TV1.
+-- Chạy: mysql -u root -p --force shopee_db < TV1_demo_test_constraints.sql
+--   --force: gặp các câu [LỖI] (cố ý sai) vẫn chạy tiếp tới ROLLBACK cuối file.
+-- Mọi dữ liệu demo dùng mã 901–906 và bị ROLLBACK ở cuối, CSDL không đổi.
+-- Nếu lần chạy trước bị dừng giữa chừng (không tới ROLLBACK), transaction còn
+-- mở có thể bị commit ngầm sau đó -> khối "Dọn dữ liệu demo cũ" bên dưới xóa
+-- phần sót lại trước khi chạy lại.
 SET NAMES utf8mb4;
 USE shopee_db;
+
+-- Bỏ transaction còn treo của lần chạy trước (nếu có) thay vì để bị commit ngầm.
+ROLLBACK;
+
+-- ---------- Dọn dữ liệu demo cũ (chỉ đúng các mã file này tạo) ----------
+-- Xóa con trước cha. Xóa USER sẽ xóa dây chuyền BUYER/SELLER/ADMIN, ADDRESS, CART.
+DELETE FROM PRODUCT  WHERE ProductID IN (901, 902, 903);
+DELETE FROM SHOP     WHERE ShopID    IN (901, 902);
+DELETE FROM CATEGORY WHERE CategoryID IN (902, 903);
+DELETE FROM CATEGORY WHERE CategoryID IN (901, 904);
+DELETE FROM VOUCHER  WHERE VoucherID IN (901, 902);
+DELETE FROM `USER`   WHERE UserID    BETWEEN 901 AND 906;
+
 START TRANSACTION;
 
 -- ---------- Dữ liệu nền ----------
@@ -178,3 +198,10 @@ DELETE FROM `ORDER` WHERE OrderID = 901;
 UPDATE VOUCHER SET MaxUsage = 0 WHERE VoucherID = 901;
 
 ROLLBACK;
+
+-- Kiểm tra: sau ROLLBACK không còn dữ liệu demo nào (kỳ vọng toàn 0).
+SELECT (SELECT COUNT(*) FROM `USER`   WHERE UserID    BETWEEN 901 AND 906) AS user_demo,
+       (SELECT COUNT(*) FROM SHOP     WHERE ShopID    BETWEEN 901 AND 906) AS shop_demo,
+       (SELECT COUNT(*) FROM PRODUCT  WHERE ProductID IN (901, 902, 903)) AS product_demo,
+       (SELECT COUNT(*) FROM CATEGORY WHERE CategoryID BETWEEN 901 AND 904) AS category_demo,
+       (SELECT COUNT(*) FROM `ORDER`  WHERE OrderID   IN (901, 902)) AS order_demo;

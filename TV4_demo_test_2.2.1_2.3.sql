@@ -39,7 +39,7 @@ UPDATE CATEGORY
 ROLLBACK;
 
 -- Query 1: tìm sản phẩm theo từ khóa, shop, danh mục và trạng thái.
-CALL sp_tv4_tim_kiem_san_pham(NULL, 1, NULL, 'ACTIVE');
+CALL sp_tim_kiem_san_pham(NULL, 1, NULL, 'ACTIVE');
 
 -- Query 2: thống kê theo shop/danh mục, lọc kết quả bằng HAVING.
-CALL sp_tv4_thong_ke_ton_kho(NULL, 'ACTIVE', 1, 0);
+CALL sp_thong_ke_ton_kho(NULL, 'ACTIVE', 1, 0);

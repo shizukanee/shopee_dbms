@@ -25,7 +25,7 @@ for (const [fn,args] of [
   ['restock',[1,-1]],['restock',[1,null]],['restock',[null,45]],['restock',[0,45]],['restock',[2147483647,45]]
 ]) {
   test(`SQL SIGNAL ${fn} ${JSON.stringify(args)}`,async()=>{
-    const sql=fn==='revenue'?'SELECT fn_tv5_doanh_thu_shop(?,?,?)':'SELECT fn_tv5_so_luong_can_nhap(?,?)';
+    const sql=fn==='revenue'?'SELECT fn_doanh_thu_shop(?,?,?)':'SELECT fn_so_luong_can_nhap(?,?)';
     await assert.rejects(pool.execute(sql,args), e=>e.sqlState==='45000');
   });
 }

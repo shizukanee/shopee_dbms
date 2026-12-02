@@ -8,12 +8,12 @@ tài khoản có nhiều vai trò sẽ được chọn kênh (`/chon-kenh`). Qu�
 
 | Kênh | Tính năng | Thủ tục CSDL |
 |---|---|---|
-| `/buyer` Người mua | Tìm sản phẩm (chỉ ACTIVE, shop ACTIVE/WARNED) | `sp_tv4_tim_kiem_san_pham` |
+| `/buyer` Người mua | Tìm sản phẩm (chỉ ACTIVE, shop ACTIVE/WARNED) | `sp_tim_kiem_san_pham` |
 | `/seller` Người bán | Thêm / sửa / xóa sản phẩm **của shop mình** (không đặt được BANNED) | `sp_product_them/sua/xoa` |
-| | Tìm kiếm, thống kê tồn kho (cố định shop của mình) | `sp_tv4_tim_kiem_san_pham`, `sp_tv4_thong_ke_ton_kho` |
+| | Tìm kiếm, thống kê tồn kho (cố định shop của mình) | `sp_tim_kiem_san_pham`, `sp_thong_ke_ton_kho` |
 | | Mở cửa hàng (chỉ khi đã được xác minh) | trigger `trg_shop_bi` |
-| `/admin` Quản trị | Kiểm duyệt toàn sàn + gỡ sản phẩm (BANNED) | `sp_tv4_tim_kiem_san_pham`, `sp_product_sua` |
-| | Thống kê tồn kho toàn sàn | `sp_tv4_thong_ke_ton_kho` |
+| `/admin` Quản trị | Kiểm duyệt toàn sàn + gỡ sản phẩm (BANNED) | `sp_tim_kiem_san_pham`, `sp_product_sua` |
+| | Thống kê tồn kho toàn sàn | `sp_thong_ke_ton_kho` |
 | | Duyệt người bán (PENDING → VERIFIED / REJECTED) | `UPDATE SELLER` |
 
 ### Tài khoản demo

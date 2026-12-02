@@ -37,7 +37,7 @@
         <% } else { %><p class="card-sub">Chưa tính · Chọn khoảng ngày.</p><% } %>
       </div>
       <p class="tv5-note">Giá tại thời điểm đặt hàng (ORDER_ITEM.UnitPrice), không sử dụng giá bán hiện tại. Không phải lợi nhuận hoặc dòng tiền thực nhận.</p>
-      <code class="tv5-function">fn_tv5_doanh_thu_shop(shop_id, tu_ngay, den_ngay)</code>
+      <code class="tv5-function">fn_doanh_thu_shop(shop_id, tu_ngay, den_ngay)</code>
     </section>
     <section class="card tv5-tool">
       <div class="card-head"><div><span class="tv5-kicker">FUNCTION 02</span><h2>Kế hoạch nhập hàng</h2><p class="card-sub">Tính số lượng thiếu để từng phân loại đạt mức tồn mục tiêu.</p></div></div>
@@ -59,7 +59,7 @@
         <% } else { %><p class="card-sub">Chưa tính · Chọn sản phẩm và mức tồn.</p><% } %>
       </div>
       <p class="tv5-note">Chỉ đề xuất số lượng; không tự cập nhật tồn kho hoặc tạo đơn nhập hàng. Kiểm tra trạng thái sản phẩm trước khi nhập.</p>
-      <code class="tv5-function">fn_tv5_so_luong_can_nhap(product_id, muc_ton_muc_tieu)</code>
+      <code class="tv5-function">fn_so_luong_can_nhap(product_id, muc_ton_muc_tieu)</code>
     </section>
   </div>
   <% if (restock !== null) { %>

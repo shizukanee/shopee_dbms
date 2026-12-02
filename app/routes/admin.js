@@ -21,7 +21,7 @@ router.get('/', (req, res) =>
     scope: 'admin',
     basePath: '/admin',
     title: 'Kiểm duyệt sản phẩm',
-    subtitle: 'Tìm kiếm toàn sàn bằng sp_tv4_tim_kiem_san_pham; gỡ sản phẩm vi phạm bằng sp_product_sua.'
+    subtitle: 'Tìm kiếm toàn sàn bằng sp_tim_kiem_san_pham; gỡ sản phẩm vi phạm bằng sp_product_sua.'
   })
 );
 
@@ -53,7 +53,7 @@ router.get('/thong-ke', (req, res) =>
     scope: 'admin',
     basePath: '/admin/thong-ke',
     title: 'Thống kê tồn kho toàn sàn',
-    subtitle: 'Gọi thủ tục sp_tv4_thong_ke_ton_kho theo cửa hàng / danh mục.'
+    subtitle: 'Gọi thủ tục sp_thong_ke_ton_kho theo cửa hàng / danh mục.'
   })
 );
 

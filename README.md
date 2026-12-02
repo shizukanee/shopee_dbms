@@ -14,7 +14,7 @@ Mô phỏng cơ sở dữ liệu của một sàn thương mại điện tử (n
 | | `TV3_demo_test_thu_tuc.sql` | Kịch bản demo câu 2.1 (chạy trong transaction, cuối file `ROLLBACK`) |
 | | `app/` | Câu 3.1: giao diện thêm/sửa/xóa sản phẩm (nay thuộc kênh người bán) |
 | TV4 | `TV4_2.2.1_trigger_category_leaf.sql` | Câu 2.2.1: sản phẩm chỉ được gắn với **danh mục lá** (trigger trên `PRODUCT` và `CATEGORY`) |
-| | `TV4_2.3_thu_tuc_truy_van.sql` | Câu 2.3: `sp_tv4_tim_kiem_san_pham`, `sp_tv4_thong_ke_ton_kho` |
+| | `TV4_2.3_thu_tuc_truy_van.sql` | Câu 2.3: `sp_tim_kiem_san_pham`, `sp_thong_ke_ton_kho` |
 | TV5 | `TV5_2.4_ham_doanh_thu_nhap_hang.sql` | Câu 2.4: hai function doanh thu hàng hóa và lượng cần nhập |
 | | `TV5_demo_test_ham.sql`, `app/routes/tv5.js`, `app/views/tv5.ejs` | Câu 3.3: giao diện và kiểm thử TV5 (xem `README_TV5.md`) |
 
@@ -117,15 +117,15 @@ Có thể đăng nhập bằng email hoặc số điện thoại.
 
 | Kênh | Chức năng | Thủ tục / trigger được dùng |
 |---|---|---|
-| **Người mua** `/buyer` | Tìm sản phẩm đang bán (chỉ sản phẩm `ACTIVE` của shop `ACTIVE`/`WARNED`) | `sp_tv4_tim_kiem_san_pham` |
+| **Người mua** `/buyer` | Tìm sản phẩm đang bán (chỉ sản phẩm `ACTIVE` của shop `ACTIVE`/`WARNED`) | `sp_tim_kiem_san_pham` |
 | | Xem sản phẩm, giỏ hàng, sổ địa chỉ | `CART`, `CART_ITEM`, `ADDRESS` |
 | | Đặt hàng (mỗi shop 1 đơn, voucher, COD / ví / chuyển khoản), hủy đơn, xác nhận đã nhận | trigger TV1: `trg_order_bi` (sao lưu địa chỉ, voucher), `trg_orderitem_bi` (đơn giá, **trừ tồn kho**), `trg_order_au` (hủy → hoàn kho), `trg_payment_*`; trigger TV2 tính `TotalAmount` |
 | **Người bán** `/seller` | Thêm / sửa / xóa sản phẩm **của shop mình** | `sp_product_them`, `sp_product_sua`, `sp_product_xoa` + trigger danh mục lá (TV4) |
 | | Xử lý đơn: xác nhận → giao vận chuyển → đã giao (thu COD) / hủy | trigger `trg_order_bu` (không lùi trạng thái, không hủy khi đang giao), `trg_shipment_*` |
-| | Tìm kiếm, thống kê tồn kho của shop | `sp_tv4_tim_kiem_san_pham`, `sp_tv4_thong_ke_ton_kho` |
+| | Tìm kiếm, thống kê tồn kho của shop | `sp_tim_kiem_san_pham`, `sp_thong_ke_ton_kho` |
 | | Mở cửa hàng (chỉ khi đã được xác minh) | trigger `trg_shop_bi` (TV1) |
-| **Quản trị** `/admin` | Kiểm duyệt toàn sàn, gỡ sản phẩm vi phạm (`BANNED`) | `sp_tv4_tim_kiem_san_pham`, `sp_product_sua` |
-| | Thống kê tồn kho toàn sàn | `sp_tv4_thong_ke_ton_kho` |
+| **Quản trị** `/admin` | Kiểm duyệt toàn sàn, gỡ sản phẩm vi phạm (`BANNED`) | `sp_tim_kiem_san_pham`, `sp_product_sua` |
+| | Thống kê tồn kho toàn sàn | `sp_thong_ke_ton_kho` |
 | | Duyệt người bán (`PENDING` → `VERIFIED` / `REJECTED`) | `UPDATE SELLER` |
 
 Quy tắc phân quyền ở tầng ứng dụng:
